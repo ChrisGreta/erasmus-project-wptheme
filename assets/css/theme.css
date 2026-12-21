@@ -58,6 +58,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .epu-footer__disclaimer { flex-basis: 100%; margin-top: 1rem; font-size: .9rem; }
 .epu-pagination { margin-block: 2rem; }
 .wp-block-post-featured-image img { height: auto; }
+.epc-content-logo { display: block; width: auto; max-width: min(100%, 28rem); max-height: 18rem; margin-block-end: 1.5rem; object-fit: contain; }
 .wp-block-query-pagination a, .wp-block-post-terms a { text-underline-offset: .2em; }
 @media (max-width: 700px) {
 	.epu-header__inner { align-items: flex-start; flex-direction: column; }

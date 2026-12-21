@@ -16,8 +16,9 @@ wp-content/
 │   └── style.css
 └── plugins/erasmus-project-core/
     ├── assets/admin-media.js
+    ├── acf-json/                 # Groupes ACF versionnés et partagés par le plugin
     ├── includes/
-    │   ├── acf-fields.php        # Groupes ACF versionnés en PHP
+    │   ├── acf-fields.php        # Chargement JSON ACF et réglages Polylang
     │   ├── post-types.php        # Projet, partenaire, livrable et secours sans ACF
     │   ├── presentation.php      # Footer, profils SEOPress, Polylang, couleurs
     │   └── settings.php          # Réglages site et réglages réseau distincts
@@ -30,8 +31,8 @@ Le thème utilise des blocs WordPress natifs, `theme.json` v2 et des variables C
 
 - WordPress 6.5+ et PHP 7.4+.
 - Multisite si les réglages partagés de portail et sous-sites sont nécessaires.
-- ACF Pro est facultatif. Ses champs sont enregistrés en PHP ; en son absence, des metaboxes WordPress permettent de modifier les champs des trois types de contenu.
-- Polylang est facultatif ; le sélecteur de langue est masqué s’il est absent.
+- ACF Pro est facultatif. Ses groupes sont versionnés en Local JSON dans l’extension ; en son absence, des metaboxes WordPress permettent de modifier les champs structurés.
+- Polylang est facultatif ; les trois types de contenu sont ajoutés à sa liste de contenus traduisibles quand il est actif, et le sélecteur de langue est masqué s’il est absent.
 - Essential Blocks Pro, SEOPress, CookieAdmin Pro, ShortPixel, WP 301 Redirects et User Switching restent des extensions indépendantes : le thème ne réimplémente pas leurs fonctions.
 
 ## Installation Multisite
@@ -58,13 +59,21 @@ Les réglages locaux requièrent `manage_options` et sont modifiables par les ad
 
 ## Contenus et démonstration
 
-L’extension enregistre **Projects**, **Partners** et **Deliverables**, disponibles dans l’administration de chaque site. Le contenu éditorial (résumé/description) utilise les champs WordPress natifs. ACF Pro ajoute les champs structurés listés ci-dessous ; sans ACF, les metaboxes de secours restent disponibles.
+L’extension enregistre **Projects**, **Partners** et **Deliverables**, disponibles dans l’administration de chaque site. Le contenu éditorial (titre, résumé, description) utilise les champs WordPress natifs. ACF Pro charge les groupes JSON listés ci-dessous ; les groupes apparaissent dans **ACF → Groupes de champs** et peuvent être synchronisés/modifiés depuis l’administration. Sans ACF, des metaboxes WordPress de secours restent disponibles.
 
-- **Project** : acronyme, programme, numéro Erasmus+, dates, coordinateur, financement et site web. Utiliser l’image mise en avant pour son logo.
-- **Partner** : pays et site web ; image mise en avant pour son logo.
+- **Project** : logo, acronyme, programme, numéro Erasmus+, dates, coordinateur, financement et site web. L’image mise en avant reste disponible comme solution de repli.
+- **Partner** : logo, pays et site web. L’image mise en avant reste disponible comme solution de repli.
 - **Deliverable** : type (PDF, outil, guide, plateforme, parcours de formation ou autre), fichier, URL externe, projet associé et page existante facultative.
 
 Chaque livrable est créé manuellement. Aucun enregistrement ni aucune page WordPress ne sont générés automatiquement. Un livrable peut pointer vers un fichier, une URL externe et/ou une page existante.
+
+### Polylang et traductions des contenus métier
+
+Chaque sous-site garde ses propres langues Polylang. Lors de la création d’un projet, choisir **une langue** dans le sélecteur Polylang de l’éditeur ; pour publier le projet dans d’autres langues, créer les traductions liées avec les contrôles Polylang. Le même mécanisme s’applique aux partenaires et livrables. Il s’agit d’un contenu traduit par publication liée, pas d’un seul enregistrement affecté à plusieurs langues.
+
+Les titres, résumés et corps sont des champs WordPress natifs. Avec Polylang Pro 3.9+ et son intégration ACF, l’extension préconfigure les champs ACF textuels/éditoriaux en `translate` et les dates, fichiers, sélecteurs et relations en `copy_once`. Les valeurs des champs restent portées par chaque traduction. Avec Polylang sans cette intégration Pro, traduire/saisir les champs ACF dans chaque publication traduite et vérifier **Langues → Réglages → Synchronisation** pour éviter que les champs traduits soient resynchronisés depuis la langue source. Aucune traduction automatique n’est déclenchée.
+
+Le dossier `wp-content/plugins/erasmus-project-core/acf-json` est la source versionnée commune aux sous-sites. Après déploiement, ouvrir **ACF → Groupes de champs** et lancer la synchronisation proposée pour les groupes si elle est affichée. Pour modifier un schéma depuis l’interface ACF et conserver les changements JSON, l’environnement de développement doit autoriser l’écriture dans ce dossier ; relire et versionner les JSON avant déploiement.
 
 Le modèle d’accueil utilise la composition `Project home page (demo content)` et les textes fictifs sont identifiés par `DEMO CONTENT`. Remplacer les exemples avant publication. Exemple de projet fictif uniquement pour les essais :
 
@@ -123,7 +132,9 @@ Les pages juridiques du portail doivent nommer les sites/domaines couverts et le
 - [ ] Tester le logo de cofinancement central puis le remplacement local. Tester les trois URL juridiques centrales, leur surcharge locale et les valeurs vides.
 - [ ] Confirmer que le texte juridique central couvre explicitement le réseau concerné et que les sites peuvent afficher une notice complémentaire.
 - [ ] Activer/désactiver l’affichage social sur un seul sous-site ; tester SEOPress absent, profils absents, URL invalide puis profils configurés.
-- [ ] Tester avec Polylang actif/inactif, changer de langue et vérifier les liens de langue, pages traduites et disclaimer.
+- [ ] Avec Polylang actif, vérifier que les trois types de contenu sont traduisibles, que chaque site propose uniquement ses langues et qu’un projet peut être relié à ses traductions.
+- [ ] Tester les champs ACF traduisibles sur chaque traduction, les champs `copy_once`, les logos, les relations projet/page, et vérifier qu’une synchronisation ne remplace pas le texte traduit.
+- [ ] Tester sans Polylang, puis vérifier les liens de langue et le disclaimer avec Polylang actif.
 - [ ] Vérifier l’affichage et l’édition des menus, de la page d’accueil, des archives, de la recherche et de la 404.
 - [ ] Vérifier les rôles administrateur réseau, administrateur local, éditeur et auteur. Confirmer l’accès souhaité aux réglages et aux contenus métier avant ouverture aux équipes projet.
 - [ ] Tester le domaine du portail, un sous-domaine existant, un futur sous-domaine, le certificat TLS et les redirections HTTPS sur l’hébergement o2switch.
