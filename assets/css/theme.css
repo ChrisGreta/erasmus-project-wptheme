@@ -1,0 +1,68 @@
+:root {
+	--epu-primary: #174A7E;
+	--epu-secondary: #4A5568;
+	--epu-accent: #F2B84B;
+	--epu-background: #FFFFFF;
+	--epu-background-alt: #F2F6F9;
+	--epu-text: #24303D;
+	--epu-on-primary: #FFFFFF;
+	--epu-on-secondary: #FFFFFF;
+	--epu-on-accent: var(--epu-text);
+	--epu-content-width: 760px;
+	--epu-wide-width: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--epu-text); background: var(--epu-background); }
+a { color: var(--epu-primary); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+	outline: 3px solid var(--epu-on-secondary);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px var(--epu-primary);
+}
+.wp-site-blocks { min-height: 100vh; display: flex; flex-direction: column; }
+.wp-site-blocks > main { flex: 1; width: 100%; }
+.epu-skip-link { position: absolute; z-index: 100000; inset-block-start: 1rem; inset-inline-start: 1rem; transform: translateY(-200%); padding: .75rem 1rem; color: var(--epu-on-primary); background: var(--epu-primary); }
+.epu-skip-link:focus { transform: translateY(0); }
+.epu-header, .epu-footer { padding: 1rem clamp(1rem, 4vw, 3rem); }
+.epu-header { border-bottom: 1px solid color-mix(in srgb, var(--epu-text) 14%, transparent); }
+.epu-header__inner, .epu-footer__inner {
+	width: min(100%, var(--epu-wide-width)); margin-inline: auto;
+	display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+}
+.epu-header .wp-block-site-title { margin: 0; font-size: 1.2rem; }
+.epu-header .wp-block-navigation__container { gap: 1rem; }
+.epu-header a { text-decoration: none; }
+.epu-main { padding: clamp(2rem, 6vw, 5rem) 1rem; }
+.epu-section { padding: clamp(2.5rem, 6vw, 5rem) 1rem; }
+.epu-section--alt { background: var(--epu-background-alt); }
+.epu-section__inner { width: min(100%, var(--epu-wide-width)); margin-inline: auto; }
+.epu-hero { padding: clamp(3rem, 9vw, 7rem) 1rem; color: var(--epu-on-primary); background: var(--epu-primary); }
+.epu-hero a { color: var(--epu-on-primary); }
+.epu-card { height: 100%; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--epu-text) 16%, transparent); border-radius: .5rem; background: var(--epu-background); }
+.epu-button--accent .wp-element-button { color: var(--epu-on-accent); background: var(--epu-accent); }
+.epu-footer { padding-block: 2rem; color: var(--epu-on-secondary); background: var(--epu-secondary); }
+.epu-footer a { color: var(--epu-on-secondary); }
+.epu-footer__inner { align-items: flex-start; flex-wrap: wrap; }
+.epu-footer__project, .epu-footer__legal { flex: 1 1 15rem; }
+.epu-footer__logo { max-width: 11rem; max-height: 5rem; width: auto; height: auto; object-fit: contain; }
+.epu-footer__eu-logo { max-width: 12rem; max-height: 4rem; width: auto; height: auto; object-fit: contain; }
+.epu-social { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; }
+.epu-social a { display: inline-flex; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; padding: .4rem; border: 1px solid currentColor; border-radius: 50%; text-decoration: none; font-weight: 700; }
+.epu-social a:hover { color: var(--epu-accent); }
+.epc-social-icon { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.epc-social-icon rect, .epc-social-icon circle { fill: none; stroke: currentColor; stroke-width: 2; }
+.epc-social-icon .epc-social-icon__dot { fill: currentColor; stroke: none; }
+.epu-footer__disclaimer { flex-basis: 100%; margin-top: 1rem; font-size: .9rem; }
+.epu-pagination { margin-block: 2rem; }
+.wp-block-post-featured-image img { height: auto; }
+.wp-block-query-pagination a, .wp-block-post-terms a { text-underline-offset: .2em; }
+@media (max-width: 700px) {
+	.epu-header__inner { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
