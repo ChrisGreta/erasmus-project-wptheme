@@ -66,3 +66,5 @@ function epu_not_found_shortcode() {
 	return '<h1>' . esc_html__( 'Page not found', 'erasmus-project-universal' ) . '</h1><p>' . esc_html__( 'The page you requested could not be found. Try searching the website.', 'erasmus-project-universal' ) . '</p>' . epu_search_form_shortcode();
 }
 add_shortcode( 'epu_not_found', 'epu_not_found_shortcode' );
+
+require get_template_directory() . '/inc/cri-sync.php';
