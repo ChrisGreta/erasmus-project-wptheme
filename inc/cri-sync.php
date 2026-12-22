@@ -20,34 +20,65 @@ function epc_cri_allowed_project_ids() {
 }
 
 /**
+ * Identifiants d’accès à l’API privée du site CRI.
+ *
+ * @return array
+ */
+function epc_cri_sync_get_auth() {
+	$auth = get_option( 'epc_cri_sync_auth', array() );
+	if ( ! is_array( $auth ) ) {
+		$auth = array();
+	}
+	return array(
+		'username' => isset( $auth['username'] ) ? (string) $auth['username'] : '',
+		'password' => isset( $auth['password'] ) ? (string) $auth['password'] : '',
+	);
+}
+
+/**
+ * Indique si un identifiant et un mot de passe d’application sont enregistrés.
+ *
+ * @return bool
+ */
+function epc_cri_sync_has_auth() {
+	$auth = epc_cri_sync_get_auth();
+	return '' !== $auth['username'] && '' !== $auth['password'];
+}
+
+/**
  * Récupère les projets publiés sur le site CRI.
  *
- * @param bool $hosted_only Limiter aux projets marqués comme hébergés par le CRI.
+ * @param bool $include_private Inclure les projets privés, brouillons et planifiés.
  * @return array|WP_Error
  */
-function epc_cri_fetch_projects( $hosted_only = false ) {
-	$base = apply_filters( 'epc_cri_sync_api_base', 'https://new.conseil-recherche-innovation.net/wp-json/cri/v1/projets' );
+function epc_cri_fetch_projects( $include_private = false ) {
+	$base  = apply_filters( 'epc_cri_sync_api_base', 'https://new.conseil-recherche-innovation.net/wp-json/cri/v1/projets' );
 	$items = array();
 	$page  = 1;
 	$pages = 1;
+	$auth  = epc_cri_sync_get_auth();
 
 	do {
 		$query_args = array(
 			'per_page' => 100,
 			'page'     => $page,
 		);
-		if ( $hosted_only ) {
-			$query_args['heberge_cri'] = '1';
+		$headers = array( 'Accept' => 'application/json' );
+		if ( $include_private ) {
+			$query_args['include_private'] = '1';
+			if ( '' !== $auth['username'] && '' !== $auth['password'] ) {
+				$headers['Authorization'] = 'Basic ' . base64_encode( $auth['username'] . ':' . $auth['password'] );
+			}
 		}
 
-		$url      = apply_filters( 'epc_cri_sync_api_url', add_query_arg( $query_args, $base ), $hosted_only, $page );
+		$url      = apply_filters( 'epc_cri_sync_api_url', add_query_arg( $query_args, $base ), $include_private, $page );
 		$response = wp_remote_get(
 			$url,
 			array(
 				'timeout'     => 30,
 				'redirection' => 3,
-				'headers'     => array( 'Accept' => 'application/json' ),
-				'user-agent'  => 'Erasmus-Project-CRI/1.0; ' . home_url( '/' ),
+				'headers'     => $headers,
+				'user-agent'  => 'Erasmus-Project-CRI/1.1; ' . home_url( '/' ),
 			)
 		);
 
@@ -56,6 +87,9 @@ function epc_cri_fetch_projects( $hosted_only = false ) {
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( 401 === $code || 403 === $code ) {
+			return new WP_Error( 'epc_cri_auth', sprintf( 'API CRI : accès refusé (%d). Vérifiez l’identifiant et le mot de passe d’application.', $code ) );
+		}
 		if ( $code < 200 || $code >= 300 ) {
 			return new WP_Error( 'epc_cri_http', sprintf( 'API CRI : réponse HTTP %d.', $code ) );
 		}
@@ -199,6 +233,46 @@ function epc_cri_store_sync_result( $result ) {
 }
 
 /**
+ * Enregistre l’identifiant et le mot de passe d’application.
+ *
+ * @return void
+ */
+function epc_cri_save_auth_handle() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Vous n’avez pas les droits nécessaires.', 'erasmus-project-universal' ) );
+	}
+	check_admin_referer( 'epc_cri_sync_auth', 'epc_cri_sync_auth_nonce' );
+
+	$existing = epc_cri_sync_get_auth();
+	$username = isset( $_POST['epc_cri_username'] ) ? sanitize_user( wp_unslash( $_POST['epc_cri_username'] ), true ) : '';
+	$raw_password = isset( $_POST['epc_cri_app_password'] ) ? (string) wp_unslash( $_POST['epc_cri_app_password'] ) : '';
+	$password = trim( preg_replace( '/\s+/', '', $raw_password ) );
+
+	if ( '' === $password && '' !== $existing['password'] ) {
+		$password = $existing['password'];
+	}
+
+	if ( '' === $username || '' === $password ) {
+		$notice = array( 'error', 'Identifiant WordPress et mot de passe d’application requis.' );
+	} else {
+		update_option(
+			'epc_cri_sync_auth',
+			array(
+				'username' => $username,
+				'password' => $password,
+			),
+			false
+		);
+		$notice = array( 'success', 'Accès API enregistré pour ' . $username . '.' );
+	}
+
+	set_transient( 'epc_cri_auth_notice_' . get_current_user_id(), $notice, 5 * MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'edit.php?post_type=epc_project&page=epc-cri-sync' ) );
+	exit;
+}
+add_action( 'admin_post_epc_cri_save_auth', 'epc_cri_save_auth_handle' );
+
+/**
  * Traite le bouton de synchronisation.
  *
  * @return void
@@ -210,9 +284,21 @@ function epc_cri_sync_handle() {
 	check_admin_referer( 'epc_cri_sync', 'epc_cri_sync_nonce' );
 
 	@set_time_limit( 180 );
-	$items    = epc_cri_fetch_projects( false );
-	$redirect = admin_url( 'edit.php?post_type=epc_project&page=epc-cri-sync' );
+	$include_private = ! empty( $_POST['epc_cri_include_private'] );
+	$redirect        = admin_url( 'edit.php?post_type=epc_project&page=epc-cri-sync' );
 
+	if ( $include_private && ! epc_cri_sync_has_auth() ) {
+		epc_cri_store_sync_result(
+			array(
+				'time'  => time(),
+				'stats' => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array( 'Renseignez d’abord l’identifiant et le mot de passe d’application pour inclure les projets privés.' ) ),
+			)
+		);
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+
+	$items = epc_cri_fetch_projects( $include_private );
 	if ( is_wp_error( $items ) ) {
 		epc_cri_store_sync_result(
 			array(
@@ -228,8 +314,15 @@ function epc_cri_sync_handle() {
 	$items       = array_values(
 		array_filter(
 			$items,
-			function ( $item ) use ( $allowed_ids ) {
-				return isset( $item['id'] ) && in_array( (int) $item['id'], $allowed_ids, true );
+			function ( $item ) use ( $allowed_ids, $include_private ) {
+				if ( ! isset( $item['id'] ) ) {
+					return false;
+				}
+				$status = isset( $item['post_status'] ) ? sanitize_key( (string) $item['post_status'] ) : 'publish';
+				if ( 'publish' === $status ) {
+					return in_array( (int) $item['id'], $allowed_ids, true );
+				}
+				return $include_private && in_array( $status, array( 'private', 'draft', 'pending', 'future' ), true );
 			}
 		)
 	);
@@ -238,7 +331,7 @@ function epc_cri_sync_handle() {
 		epc_cri_store_sync_result(
 			array(
 				'time'  => time(),
-				'stats' => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array( 'Aucun projet du CRI correspondant à la sélection du portfolio n’a été trouvé dans l’API.' ) ),
+				'stats' => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array( 'Aucun projet du CRI correspondant à la sélection n’a été trouvé dans l’API.' ) ),
 			)
 		);
 		wp_safe_redirect( $redirect );
@@ -253,13 +346,23 @@ function epc_cri_sync_handle() {
 			continue;
 		}
 
+		$source_status = isset( $item['post_status'] ) ? sanitize_key( (string) $item['post_status'] ) : 'publish';
+		$target_status = 'publish';
+		if ( 'private' === $source_status ) {
+			$target_status = 'private';
+		} elseif ( in_array( $source_status, array( 'draft', 'pending' ), true ) ) {
+			$target_status = 'draft';
+		} elseif ( 'future' === $source_status ) {
+			$target_status = 'private';
+		}
+
 		$slug        = isset( $item['slug'] ) ? sanitize_title( (string) $item['slug'] ) : sanitize_title( $title );
 		$description = isset( $item['description'] ) ? wp_kses_post( (string) $item['description'] ) : '';
 		$excerpt     = isset( $item['excerpt'] ) && '' !== trim( (string) $item['excerpt'] ) ? (string) $item['excerpt'] : $description;
 		$website     = isset( $item['siteweb'] ) && '' !== (string) $item['siteweb'] ? (string) $item['siteweb'] : ( isset( $item['site_web'] ) ? (string) $item['site_web'] : '' );
 		$website     = esc_url_raw( $website );
 		$source_url  = isset( $item['url'] ) ? esc_url_raw( (string) $item['url'] ) : '';
-		$hosted      = true;
+		$hosted      = in_array( $source_id, $allowed_ids, true );
 
 		$post_id = epc_cri_find_existing_project( $source_id, $slug );
 
@@ -268,7 +371,7 @@ function epc_cri_sync_handle() {
 			'post_title'   => $title,
 			'post_content' => $description,
 			'post_excerpt' => sanitize_textarea_field( wp_strip_all_tags( $excerpt ) ),
-			'post_status'  => 'publish',
+			'post_status'  => $target_status,
 		);
 		if ( $post_id ) {
 			$postarr['ID'] = $post_id;
@@ -290,6 +393,7 @@ function epc_cri_sync_handle() {
 
 		update_post_meta( $post_id, '_epc_cri_project_id', $source_id );
 		update_post_meta( $post_id, '_epc_cri_source_url', $source_url );
+		update_post_meta( $post_id, '_epc_cri_post_status', $source_status );
 		update_post_meta( $post_id, '_epc_cri_heberge_cri', $hosted ? '1' : '0' );
 		if ( $website ) {
 			if ( function_exists( 'update_field' ) ) {
@@ -319,8 +423,10 @@ function epc_cri_sync_handle() {
 		)
 	);
 	foreach ( $synced as $synced_id ) {
-		$source_id = (int) get_post_meta( $synced_id, '_epc_cri_project_id', true );
-		if ( ! in_array( $source_id, $allowed_ids, true ) && wp_trash_post( $synced_id ) ) {
+		$source_id    = (int) get_post_meta( $synced_id, '_epc_cri_project_id', true );
+		$local_status = get_post_status( $synced_id );
+		$keep         = in_array( $source_id, $allowed_ids, true ) || in_array( $local_status, array( 'private', 'draft', 'pending', 'future' ), true );
+		if ( ! $keep && wp_trash_post( $synced_id ) ) {
 			$stats['removed']++;
 		}
 	}
@@ -362,8 +468,11 @@ function epc_cri_sync_page() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		return;
 	}
-	$result = get_transient( 'epc_cri_sync_result_' . get_current_user_id() );
-	$last   = get_option( 'epc_cri_last_sync' );
+	$result      = get_transient( 'epc_cri_sync_result_' . get_current_user_id() );
+	$auth_notice = get_transient( 'epc_cri_auth_notice_' . get_current_user_id() );
+	$last        = get_option( 'epc_cri_last_sync' );
+	$auth        = epc_cri_sync_get_auth();
+	$has_auth    = epc_cri_sync_has_auth();
 	?>
 	<div class="wrap">
 		<h1><?php echo esc_html__( 'Synchronisation des projets CRI', 'erasmus-project-universal' ); ?></h1>
@@ -379,18 +488,55 @@ function epc_cri_sync_page() {
 			</div>
 		<?php endif; ?>
 
-		<p><?php echo esc_html__( 'Ce bouton importe uniquement les 21 projets du CRI retenus pour le portfolio. Il les crée ou les met à jour dans Projects, avec le logo fourni par l’API comme image à la une et comme logo du projet.', 'erasmus-project-universal' ); ?></p>
+		<?php if ( is_array( $auth_notice ) ) : ?>
+			<?php delete_transient( 'epc_cri_auth_notice_' . get_current_user_id() ); ?>
+			<div class="notice <?php echo 'success' === $auth_notice[0] ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo esc_html( (string) $auth_notice[1] ); ?></p></div>
+		<?php endif; ?>
+
+		<p><?php echo esc_html__( 'Ce bouton importe les 21 projets du CRI retenus pour le portfolio. Si l’accès API privée est configuré, les projets privés, brouillons ou planifiés du CRI sont aussi importés — avec le statut privé ou brouillon côté Erasmus — et leur logo comme image à la une.', 'erasmus-project-universal' ); ?></p>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="epc_cri_sync">
 			<?php wp_nonce_field( 'epc_cri_sync', 'epc_cri_sync_nonce' ); ?>
+			<?php if ( $has_auth ) : ?>
+				<p>
+					<label>
+						<input type="checkbox" name="epc_cri_include_private" value="1" checked>
+						<?php echo esc_html__( 'Inclure aussi les projets privés et brouillons du CRI', 'erasmus-project-universal' ); ?>
+					</label>
+				</p>
+			<?php endif; ?>
 			<p>
 				<button type="submit" class="button button-primary"><?php echo esc_html__( 'Synchroniser les projets depuis le CRI', 'erasmus-project-universal' ); ?></button>
 			</p>
 		</form>
 
 		<?php if ( is_array( $last ) && ! empty( $last['time'] ) ) : ?>
-			<p><?php echo esc_html( 'Dernière synchronisation : ' . wp_date( 'd/m/Y H:i', (int) $last['time'] ) . ' — 21 projets du CRI' ); ?></p>
+			<p><?php echo esc_html( 'Dernière synchronisation : ' . wp_date( 'd/m/Y H:i', (int) $last['time'] ) ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( current_user_can( 'manage_options' ) ) : ?>
+			<hr>
+			<h2><?php echo esc_html__( 'Accès API privée du site CRI', 'erasmus-project-universal' ); ?></h2>
+			<p><?php echo esc_html__( 'Dans l’administration du site CRI, créez un mot de passe d’application dans Users → Profile → Application Passwords, puis renseignez-le ici. Il n’est jamais affiché après enregistrement.', 'erasmus-project-universal' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="epc_cri_save_auth">
+				<?php wp_nonce_field( 'epc_cri_sync_auth', 'epc_cri_sync_auth_nonce' ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="epc_cri_username"><?php echo esc_html__( 'Identifiant WordPress', 'erasmus-project-universal' ); ?></label></th>
+						<td><input type="text" class="regular-text" id="epc_cri_username" name="epc_cri_username" value="<?php echo esc_attr( $auth['username'] ); ?>" autocomplete="username"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="epc_cri_app_password"><?php echo esc_html__( 'Mot de passe d’application', 'erasmus-project-universal' ); ?></label></th>
+						<td>
+							<input type="password" class="regular-text" id="epc_cri_app_password" name="epc_cri_app_password" value="" autocomplete="new-password" placeholder="<?php echo $has_auth ? esc_attr__( 'Mot de passe enregistré (laisser vide pour le conserver)', 'erasmus-project-universal' ) : ''; ?>">
+							<?php if ( $has_auth ) : ?><p class="description"><?php echo esc_html( 'Accès configuré pour ' . $auth['username'] . '.' ); ?></p><?php endif; ?>
+						</td>
+					</tr>
+				</table>
+				<p><button type="submit" class="button"><?php echo esc_html__( 'Enregistrer l’accès API', 'erasmus-project-universal' ); ?></button></p>
+			</form>
 		<?php endif; ?>
 	</div>
 	<?php
