@@ -10,6 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Identifiants des projets du CRI retenus pour le portfolio.
+ *
+ * @return int[]
+ */
+function epc_cri_allowed_project_ids() {
+	$ids = array( 1000, 1176, 805, 1061, 1186, 983, 1096, 1219, 1120, 1005, 1092, 1135, 985, 1180, 1165, 1123, 981, 1122, 1187, 1196, 1093 );
+	return array_values( array_unique( array_filter( array_map( 'absint', (array) apply_filters( 'epc_cri_sync_allowed_ids', $ids ) ) ) ) );
+}
+
+/**
  * Récupère les projets publiés sur le site CRI.
  *
  * @param bool $hosted_only Limiter aux projets marqués comme hébergés par le CRI.
@@ -200,35 +210,42 @@ function epc_cri_sync_handle() {
 	check_admin_referer( 'epc_cri_sync', 'epc_cri_sync_nonce' );
 
 	@set_time_limit( 180 );
-	$hosted_only = ! empty( $_POST['epc_cri_hosted_only'] );
-	$items       = epc_cri_fetch_projects( $hosted_only );
-	$redirect    = admin_url( 'edit.php?post_type=epc_project&page=epc-cri-sync' );
+	$items    = epc_cri_fetch_projects( false );
+	$redirect = admin_url( 'edit.php?post_type=epc_project&page=epc-cri-sync' );
 
 	if ( is_wp_error( $items ) ) {
 		epc_cri_store_sync_result(
 			array(
-				'time'        => time(),
-				'hosted_only' => $hosted_only,
-				'stats'       => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'errors' => array( $items->get_error_message() ) ),
+				'time'  => time(),
+				'stats' => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array( $items->get_error_message() ) ),
 			)
 		);
 		wp_safe_redirect( $redirect );
 		exit;
 	}
 
-	if ( $hosted_only && empty( $items ) ) {
+	$allowed_ids = epc_cri_allowed_project_ids();
+	$items       = array_values(
+		array_filter(
+			$items,
+			function ( $item ) use ( $allowed_ids ) {
+				return isset( $item['id'] ) && in_array( (int) $item['id'], $allowed_ids, true );
+			}
+		)
+	);
+
+	if ( empty( $items ) ) {
 		epc_cri_store_sync_result(
 			array(
-				'time'        => time(),
-				'hosted_only' => true,
-				'stats'       => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'errors' => array( 'L’API CRI ne renvoie aucun projet marqué « Site hébergé par le CRI ». Décochez l’option pour synchroniser tous les projets.' ) ),
+				'time'  => time(),
+				'stats' => array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array( 'Aucun projet du CRI correspondant à la sélection du portfolio n’a été trouvé dans l’API.' ) ),
 			)
 		);
 		wp_safe_redirect( $redirect );
 		exit;
 	}
 
-	$stats = array( 'created' => 0, 'updated' => 0, 'images' => 0, 'errors' => array() );
+	$stats = array( 'created' => 0, 'updated' => 0, 'images' => 0, 'removed' => 0, 'errors' => array() );
 	foreach ( $items as $item ) {
 		$source_id = isset( $item['id'] ) ? absint( $item['id'] ) : 0;
 		$title     = isset( $item['title'] ) ? sanitize_text_field( wp_specialchars_decode( wp_strip_all_tags( (string) $item['title'] ), ENT_QUOTES ) ) : '';
@@ -242,7 +259,7 @@ function epc_cri_sync_handle() {
 		$website     = isset( $item['siteweb'] ) && '' !== (string) $item['siteweb'] ? (string) $item['siteweb'] : ( isset( $item['site_web'] ) ? (string) $item['site_web'] : '' );
 		$website     = esc_url_raw( $website );
 		$source_url  = isset( $item['url'] ) ? esc_url_raw( (string) $item['url'] ) : '';
-		$hosted      = ! empty( $item['heberge_cri'] );
+		$hosted      = true;
 
 		$post_id = epc_cri_find_existing_project( $source_id, $slug );
 
@@ -291,11 +308,27 @@ function epc_cri_sync_handle() {
 		}
 	}
 
+	$synced = get_posts(
+		array(
+			'post_type'      => 'epc_project',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => '_epc_cri_project_id',
+		)
+	);
+	foreach ( $synced as $synced_id ) {
+		$source_id = (int) get_post_meta( $synced_id, '_epc_cri_project_id', true );
+		if ( ! in_array( $source_id, $allowed_ids, true ) && wp_trash_post( $synced_id ) ) {
+			$stats['removed']++;
+		}
+	}
+
 	epc_cri_store_sync_result(
 		array(
-			'time'        => time(),
-			'hosted_only' => $hosted_only,
-			'stats'       => $stats,
+			'time'  => time(),
+			'stats' => $stats,
 		)
 	);
 	wp_safe_redirect( $redirect );
@@ -339,31 +372,25 @@ function epc_cri_sync_page() {
 			<?php $stats = $result['stats']; ?>
 			<div class="notice <?php echo empty( $stats['errors'] ) ? 'notice-success' : 'notice-warning'; ?> is-dismissible">
 				<p><strong><?php echo esc_html__( 'Synchronisation terminée.', 'erasmus-project-universal' ); ?></strong>
-				<?php echo esc_html( sprintf( '%d projet(s) créé(s), %d mis à jour, %d logo(s) importé(s).', (int) $stats['created'], (int) $stats['updated'], (int) $stats['images'] ) ); ?></p>
+				<?php echo esc_html( sprintf( '%d projet(s) créé(s), %d mis à jour, %d retiré(s), %d logo(s) importé(s).', (int) $stats['created'], (int) $stats['updated'], isset( $stats['removed'] ) ? (int) $stats['removed'] : 0, (int) $stats['images'] ) ); ?></p>
 				<?php if ( ! empty( $stats['errors'] ) ) : ?>
 					<ul><?php foreach ( $stats['errors'] as $error ) : ?><li><?php echo esc_html( $error ); ?></li><?php endforeach; ?></ul>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 
-		<p><?php echo esc_html__( 'Ce bouton récupère les projets publiés sur new.conseil-recherche-innovation.net via son API et les crée ou les met à jour dans Projects. Le logo fourni par l’API est importé comme image à la une et comme logo du projet.', 'erasmus-project-universal' ); ?></p>
+		<p><?php echo esc_html__( 'Ce bouton importe uniquement les 21 projets du CRI retenus pour le portfolio. Il les crée ou les met à jour dans Projects, avec le logo fourni par l’API comme image à la une et comme logo du projet.', 'erasmus-project-universal' ); ?></p>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="epc_cri_sync">
 			<?php wp_nonce_field( 'epc_cri_sync', 'epc_cri_sync_nonce' ); ?>
-			<p>
-				<label>
-					<input type="checkbox" name="epc_cri_hosted_only" value="1">
-					<?php echo esc_html__( 'Limiter aux projets marqués « Site hébergé par le CRI » (portfolio)', 'erasmus-project-universal' ); ?>
-				</label>
-			</p>
 			<p>
 				<button type="submit" class="button button-primary"><?php echo esc_html__( 'Synchroniser les projets depuis le CRI', 'erasmus-project-universal' ); ?></button>
 			</p>
 		</form>
 
 		<?php if ( is_array( $last ) && ! empty( $last['time'] ) ) : ?>
-			<p><?php echo esc_html( 'Dernière synchronisation : ' . wp_date( 'd/m/Y H:i', (int) $last['time'] ) . ( ! empty( $last['hosted_only'] ) ? ' — projets hébergés uniquement' : ' — tous les projets' ) ); ?></p>
+			<p><?php echo esc_html( 'Dernière synchronisation : ' . wp_date( 'd/m/Y H:i', (int) $last['time'] ) . ' — 21 projets du CRI' ); ?></p>
 		<?php endif; ?>
 	</div>
 	<?php
