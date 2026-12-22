@@ -64,7 +64,7 @@
 	<!-- wp:paragraph -->
 	<p>DEMO CONTENT: add partner names, logos and links, or use the partner content type.</p>
 	<!-- /wp:paragraph -->
-	<!-- wp:query {"query":{"perPage":12,"pages":0,"offset":0,"postType":"epc_partner","order":"asc","orderBy":"title","inherit":false},"layout":{"type":"default"}} -->
+	<!-- wp:query {"query":{"perPage":12,"pages":0,"offset":0,"postType":"partner","order":"asc","orderBy":"title","inherit":false},"layout":{"type":"default"}} -->
 	<div class="wp-block-query">
 		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 		<!-- wp:group {"className":"epu-card","layout":{"type":"constrained"}} -->
