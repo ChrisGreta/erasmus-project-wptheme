@@ -16,12 +16,17 @@ wp-content/
 │   └── style.css
 └── plugins/erasmus-project-core/
     ├── assets/admin-media.js
+    ├── assets/wizard.js
+    ├── assets/flags/4x3/           # Drapeaux SVG locaux flag-icons
     ├── acf-json/                 # Groupes ACF versionnés et partagés par le plugin
     ├── includes/
     │   ├── acf-fields.php        # Chargement JSON ACF et réglages Polylang
     │   ├── post-types.php        # Projet, partenaire, livrable et secours sans ACF
     │   ├── presentation.php      # Footer, profils SEOPress, Polylang, couleurs
-    │   └── settings.php          # Réglages site et réglages réseau distincts
+    │   ├── flags.php             # Choix/rendu local des drapeaux partenaires
+    │   ├── settings.php          # Réglages site et réglages réseau distincts
+    │   ├── translators.php       # Comptes traducteurs limités à une langue
+    │   └── wizard.php            # Assistant réseau de création de sous-sites
     └── erasmus-project-core.php
 ```
 
@@ -43,11 +48,12 @@ Le thème utilise des blocs WordPress natifs, `theme.json` v2 et des variables C
 4. Copier `wp-content/themes/erasmus-project-universal` et `wp-content/plugins/erasmus-project-core` dans les répertoires correspondants de **cette** installation Multisite.
 5. Dans **Administration du réseau → Extensions**, activer *Erasmus Project Core* pour le réseau. L’activation réseau couvre les sous-sites existants et futurs ; une activation locale reste possible si le réseau choisit de ne pas l’activer globalement.
 6. Dans **Administration du réseau → Thèmes**, rendre *Erasmus Project Universal* disponible, puis l’activer sur le portail et sur chaque sous-site de projet souhaité.
-7. Enregistrer une fois **Réglages → Permaliens** sur le portail et chaque sous-site pour actualiser les routes des types de contenu.
-8. Dans **Administration du réseau → Réglages → Erasmus Project**, saisir l’ID du site portail (obtenu dans l’administration Multisite, jamais supposé par le code) ainsi que les URL centrales des pages juridiques et, si souhaité, le logo officiel de cofinancement.
-9. Créer sur le portail les pages juridiques correspondantes. Vérifier que leurs textes couvrent explicitement les sous-sites concernés sur `*.erasmus-project.eu` et les traitements propres à chaque projet. Une page centrale ne dispense pas de fournir les informations RGPD spécifiques nécessaires.
-10. Sur chaque site, ouvrir **Réglages → Erasmus Project** pour renseigner identité, dates, numéro de convention, logo, disclaimer validé, navigation facultative, profils sociaux (activation d’affichage) et palette. Les URL juridiques locales, si remplies, remplacent celles du réseau/portail.
-11. Dans **Apparence → Éditeur**, affecter une navigation primaire et, facultativement, une navigation de footer. Configurer la page d’accueil comme page statique dans **Réglages → Lecture** si nécessaire. Remplacer le contenu `DEMO` par les textes approuvés et leurs traductions.
+7. Pour utiliser l’assistant de création, activer également Polylang au niveau du réseau. Les langues et la langue par défaut restent configurées individuellement sur chaque sous-site.
+8. Enregistrer une fois **Réglages → Permaliens** sur le portail et chaque sous-site pour actualiser les routes des types de contenu.
+9. Dans **Administration du réseau → Réglages → Erasmus Project**, saisir l’ID du site portail (obtenu dans l’administration Multisite, jamais supposé par le code) ainsi que les URL centrales des pages juridiques et, si souhaité, le logo officiel de cofinancement.
+10. Créer sur le portail les pages juridiques correspondantes. Vérifier que leurs textes couvrent explicitement les sous-sites concernés sur `*.erasmus-project.eu` et les traitements propres à chaque projet. Une page centrale ne dispense pas de fournir les informations RGPD spécifiques nécessaires.
+11. Sur chaque site, ouvrir **Réglages → Erasmus Project** pour renseigner identité, dates, numéro de convention, logo, disclaimer validé, navigation facultative, profils sociaux (activation d’affichage) et palette. Les URL juridiques locales, si remplies, remplacent celles du réseau/portail.
+12. Dans **Apparence → Éditeur**, affecter une navigation primaire et, facultativement, une navigation de footer. Configurer la page d’accueil comme page statique dans **Réglages → Lecture** si nécessaire. Remplacer le contenu `DEMO` par les textes approuvés et leurs traductions.
 
 Le numéro de site portail et les URL sont configurables : le code ne présume aucun domaine ni chemin. Le réglage réseau central prévaut ; à défaut, le plugin lit les valeurs locales du portail configuré.
 
@@ -55,14 +61,28 @@ Le numéro de site portail et les URL sont configurables : le code ne présume a
 
 L’extension n’installe ni ne modifie de tables SQL et n’insère aucune donnée initiale. Les projets, partenaires et livrables sont des types de contenu WordPress enregistrés à chaque chargement du site ; leurs publications, options et profils SEOPress sont stockés dans les tables propres à ce sous-site. Une activation réseau les rend disponibles dans les sites du réseau, sans fusionner leurs contenus ou réglages. Il n’y a pas d’opération de création automatique de pages ou de livrables.
 
-Les réglages locaux requièrent `manage_options` et sont modifiables par les administrateurs du sous-site. Les réglages centraux requièrent `manage_network_options` et sont réservés aux administrateurs du réseau. Les types de contenu utilisent par défaut les capacités d’édition standard des articles WordPress (`edit_posts`, `edit_post`, etc.) : vérifier les rôles réels du réseau et des extensions de rôles avant de donner l’accès aux utilisateurs non administrateurs.
+Les réglages locaux requièrent `manage_options` et sont modifiables par les administrateurs du sous-site. Les réglages centraux et l’assistant requièrent `manage_network_options`. Le rôle `Project translator` est ajouté au site du projet seulement ; il peut éditer et publier les contenus de sa langue assignée, sans pouvoir modifier les contenus source ou d’autres langues. Vérifier les rôles réels du réseau et des extensions de rôles avant d’ouvrir l’accès aux équipes projet.
+
+### Assistant réseau de création de projet
+
+L’assistant se trouve dans **Administration du réseau → Sites → Create project site**. Il crée un sous-site à partir du domaine réseau courant, sans domaine d’hébergement codé en dur. Il nécessite le mode Multisite en sous-domaines, *Erasmus Project Core* actif au niveau du réseau et le thème installé/rendu disponible dans l’administration du réseau.
+
+1. Saisir les informations initiales du projet en anglais et le slug du sous-domaine.
+2. Saisir manuellement les partenaires (l’API partenaires n’est pas encore intégrée). Chaque partenaire doit avoir une adresse email unique ; ses champs sont enregistrés dans le CPT `partner`.
+3. Configurer Polylang sur le sous-site créé et définir l’anglais comme langue par défaut. Revenir à l’assistant : il lit les langues et libellés Polylang du sous-site, puis permet de sélectionner les langues du projet.
+4. Assigner exactement une langue non-source à chaque partenaire. Les utilisateurs réseau existants sont réutilisés ; les autres sont créés et reçoivent l’email WordPress de création/réinitialisation. Leur rôle est ajouté uniquement à ce site. Les administrateurs réseau et les comptes possédant un autre rôle sur ce sous-site sont refusés afin de ne pas leur appliquer des restrictions incompatibles.
+5. Choisir la palette de six couleurs. Le site et ses contenus restent en attente/non publics jusqu’à validation de la palette et publication finale.
+
+Le site créé est bloqué par le plugin sur le front-end, l’API REST et l’administration des non-administrateurs pendant l’assistant ; `blog_public=0` seul ne constituerait pas une protection d’accès. L’assistant est mémorisé par administrateur réseau et peut reprendre une étape inachevée. Il ne supprime pas automatiquement de sites, d’utilisateurs ni de contenus en cas d’erreur. Les permissions exactes de publication, la délivrance des emails et l’isolation des langues doivent être testées sur un Multisite de recette.
 
 ## Contenus et démonstration
 
 L’extension enregistre **Projects**, **Partners** et **Deliverables**, disponibles dans l’administration de chaque site. Le contenu éditorial (titre, résumé, description) utilise les champs WordPress natifs. ACF Pro charge les groupes JSON listés ci-dessous ; les groupes apparaissent dans **ACF → Groupes de champs** et peuvent être synchronisés/modifiés depuis l’administration. Sans ACF, des metaboxes WordPress de secours restent disponibles.
 
 - **Project** : logo, acronyme, programme, numéro Erasmus+, dates, coordinateur, financement et site web. L’image mise en avant reste disponible comme solution de repli.
-- **Partner** : logo, pays et site web. L’image mise en avant reste disponible comme solution de repli.
+- **Partner** : logo, pays, drapeau par code ISO, SVG personnalisé facultatif, contact, fonction, email, site web, page Facebook et compte utilisateur associé. L’image mise en avant reste disponible comme solution de repli.
+
+Les drapeaux de pays proviennent de la bibliothèque `flag-icons` fournie par l’utilisateur. Seuls les SVG 4:3 sont embarqués localement ; le code ISO est validé contre les fichiers présents et les pays proposés utilisent les libellés localisés de WordPress. Le champ ACF `flag-svg` existant reste disponible comme surcharge SVG locale. La licence MIT d’origine est conservée dans `wp-content/plugins/erasmus-project-core/assets/flags/LICENSE` ; aucun CDN ou service externe n’est appelé.
 - **Deliverable** : type (PDF, outil, guide, plateforme, parcours de formation ou autre), fichier, URL externe, projet associé et page existante facultative.
 
 Chaque livrable est créé manuellement. Aucun enregistrement ni aucune page WordPress ne sont générés automatiquement. Un livrable peut pointer vers un fichier, une URL externe et/ou une page existante.
@@ -137,6 +157,11 @@ Les pages juridiques du portail doivent nommer les sites/domaines couverts et le
 - [ ] Tester sans Polylang, puis vérifier les liens de langue et le disclaimer avec Polylang actif.
 - [ ] Vérifier l’affichage et l’édition des menus, de la page d’accueil, des archives, de la recherche et de la 404.
 - [ ] Vérifier les rôles administrateur réseau, administrateur local, éditeur et auteur. Confirmer l’accès souhaité aux réglages et aux contenus métier avant ouverture aux équipes projet.
+- [ ] Sur une recette, créer un sous-site via l’assistant et vérifier le domaine calculé, le thème/Core actifs, l’état privé en attente et l’absence de modifications sur les autres sous-sites.
+- [ ] Configurer des langues Polylang différentes sur deux sites, définir l’anglais par défaut, puis confirmer que l’assistant ne propose que les langues du site en cours.
+- [ ] Tester partenaire sans email, email invalide/dupliqué, utilisateur réseau existant et invitation d’un nouvel utilisateur. Confirmer que le compte n’est ajouté qu’au sous-site concerné.
+- [ ] Avec un compte `Project translator`, tenter via l’interface et REST d’éditer une page/article/CPT d’une autre langue : l’accès doit être refusé. Confirmer l’édition et la publication dans la langue assignée, y compris pour les Pages, Articles et CPT.
+- [ ] Tester les reprises après erreur à chaque étape ; vérifier qu’aucun site/donnée existante n’est supprimé, que le sous-site reste bloqué tant que l’assistant n’est pas achevé, et qu’il ne devient public qu’à la fin.
 - [ ] Tester le domaine du portail, un sous-domaine existant, un futur sous-domaine, le certificat TLS et les redirections HTTPS sur l’hébergement o2switch.
 
 ### Sécurité, responsive et accessibilité
