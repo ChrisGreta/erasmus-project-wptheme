@@ -1,0 +1,17 @@
+/* Erasmus Project Universal — exemple de feuille CSS de site.
+   À coller dans Apparence > Personnaliser > Erasmus Project site CSS,
+   ou à importer avec @import url("..."); depuis cette zone.
+   Les variables surchargent le thème et la palette du plugin, chargées avant ce fichier. */
+:root {
+	--epu-primary: #174A7E;
+	--epu-secondary: #4A5568;
+	--epu-accent: #F2B84B;
+	--epu-background: #FFFFFF;
+	--epu-background-alt: #F2F6F9;
+	--epu-text: #24303D;
+	--epu-content-width: 760px;
+	--epu-wide-width: 1200px;
+}
+body { font-family: Georgia, "Times New Roman", serif; }
+.epu-hero { border-radius: 0 0 1.5rem 1.5rem; }
+.epu-card { box-shadow: 0 8px 24px rgb(0 0 0 / 6%); }

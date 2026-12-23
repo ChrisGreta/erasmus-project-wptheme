@@ -110,3 +110,33 @@
 	<!-- /wp:query -->
 </div>
 <!-- /wp:group -->
+<!-- wp:group {"anchor":"contact","className":"epu-section epu-cta","layout":{"type":"constrained"}} -->
+<div id="contact" class="wp-block-group epu-section epu-cta">
+	<!-- wp:columns {"verticalAlignment":"center"} -->
+	<div class="wp-block-columns are-vertically-aligned-center">
+		<!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
+		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%">
+			<!-- wp:heading -->
+			<h2 class="wp-block-heading">Take part in the project</h2>
+			<!-- /wp:heading -->
+			<!-- wp:paragraph -->
+			<p>DEMO CONTENT: invite readers to contact the partnership, join an event or use the project results. This CTA also showcases the published deliverables with their featured image, or a visual fallback when no image is set.</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:buttons -->
+			<div class="wp-block-buttons">
+				<!-- wp:button -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">Contact the partnership</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column {"verticalAlignment":"center","width":"45%"} -->
+		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:45%">
+			<!-- wp:shortcode -->[epu_deliverables_cta limit="3"]<!-- /wp:shortcode -->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->

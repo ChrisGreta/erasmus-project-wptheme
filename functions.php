@@ -67,4 +67,293 @@ function epu_not_found_shortcode() {
 }
 add_shortcode( 'epu_not_found', 'epu_not_found_shortcode' );
 
+
+/**
+ * Per-site CSS: child-theme file (optional) and Customizer textarea, loaded after theme + plugin palette.
+ */
+function epu_customize_register( $wp_customize ) {
+	$wp_customize->add_section(
+		'epu_site_css',
+		array(
+			'title'       => __( 'Erasmus Project site CSS', 'erasmus-project-universal' ),
+			'description' => __( 'Optional CSS for this site only. It is loaded after the theme stylesheet and the plugin palette. Paste the contents of a CSS file or import one with @import.', 'erasmus-project-universal' ),
+			'priority'    => 160,
+		)
+	);
+	$wp_customize->add_setting(
+		'epu_site_css',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'epu_sanitize_site_css',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'epu_site_css',
+		array(
+			'label'       => __( 'Site CSS', 'erasmus-project-universal' ),
+			'description' => __( 'Overrides palette, typography and layout for this site without editing the theme.', 'erasmus-project-universal' ),
+			'section'     => 'epu_site_css',
+			'type'        => 'textarea',
+			'input_attrs' => array(
+				'rows'        => 16,
+				'spellcheck'  => 'false',
+				'placeholder' => ":root { --epu-primary: #174A7E; }",
+			),
+		)
+	);
+}
+add_action( 'customize_register', 'epu_customize_register' );
+
+function epu_sanitize_site_css( $css ) {
+	if ( ! is_string( $css ) ) {
+		return '';
+	}
+	$css = wp_check_invalid_utf8( $css );
+	$css = preg_replace( '/<\?(?:php)?|<\/?style\b/i', '', $css );
+	return trim( (string) $css );
+}
+
+function epu_enqueue_site_css() {
+	$dependencies = array( 'erasmus-project-universal-style' );
+	if ( is_child_theme() && file_exists( get_stylesheet_directory() . '/assets/css/site.css' ) ) {
+		wp_enqueue_style(
+			'epu-site-css-file',
+			get_stylesheet_directory_uri() . '/assets/css/site.css',
+			$dependencies,
+			(string) filemtime( get_stylesheet_directory() . '/assets/css/site.css' )
+		);
+		$dependencies[] = 'epu-site-css-file';
+	}
+	$css = epu_sanitize_site_css( get_theme_mod( 'epu_site_css', '' ) );
+	if ( '' !== $css ) {
+		wp_register_style( 'epu-site-css-inline', false, $dependencies, null );
+		wp_enqueue_style( 'epu-site-css-inline' );
+		wp_add_inline_style( 'epu-site-css-inline', $css );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'epu_enqueue_site_css', 30 );
+
+/**
+ * Partner languages.
+ */
+function epu_get_partner_languages( $post_id ) {
+	if ( function_exists( 'epc_get_partner_languages' ) ) {
+		$languages = epc_get_partner_languages( $post_id );
+		return is_array( $languages ) ? array_values( array_filter( $languages ) ) : array();
+	}
+	$languages = get_post_meta( $post_id, '_epc_partner_languages', true );
+	if ( ( ! is_array( $languages ) || empty( $languages ) ) && function_exists( 'get_field' ) ) {
+		$languages = get_field( 'partner_languages', $post_id );
+	}
+	if ( ! is_array( $languages ) ) {
+		$languages = array();
+	}
+	return array_values( array_filter( array_map( 'sanitize_key', $languages ) ) );
+}
+
+function epu_language_label( $code ) {
+	if ( function_exists( 'epc_language_label' ) ) {
+		return epc_language_label( $code );
+	}
+	return strtoupper( (string) $code );
+}
+
+function epu_partner_languages_shortcode( $atts = array() ) {
+	$atts    = shortcode_atts( array( 'post_id' => 0 ), $atts, 'epu_partner_languages' );
+	$post_id = absint( $atts['post_id'] );
+	if ( ! $post_id ) {
+		$post_id = get_the_ID();
+	}
+	if ( ! $post_id || 'partner' !== get_post_type( $post_id ) ) {
+		return '';
+	}
+	$languages = epu_get_partner_languages( $post_id );
+	if ( empty( $languages ) ) {
+		return '';
+	}
+	$html = '<ul class="epu-badges epu-language-badges" aria-label="' . esc_attr__( 'Partner languages', 'erasmus-project-universal' ) . '">';
+	foreach ( $languages as $language ) {
+		$html .= '<li class="epu-badge epu-language-badge">' . esc_html( epu_language_label( $language ) ) . '</li>';
+	}
+	$html .= '</ul>';
+	return $html;
+}
+add_shortcode( 'epu_partner_languages', 'epu_partner_languages_shortcode' );
+
+/**
+ * Deliverable dates and featured media with a visual fallback.
+ */
+function epu_deliverable_start_date( $post_id ) {
+	if ( function_exists( 'epc_deliverable_start_date' ) ) {
+		return epc_deliverable_start_date( $post_id );
+	}
+	return (string) get_post_meta( $post_id, '_epc_start_date', true );
+}
+
+function epu_deliverable_end_date( $post_id ) {
+	if ( function_exists( 'epc_deliverable_end_date' ) ) {
+		return epc_deliverable_end_date( $post_id );
+	}
+	return (string) get_post_meta( $post_id, '_epc_end_date', true );
+}
+
+function epu_deliverable_period_shortcode( $atts = array() ) {
+	$atts    = shortcode_atts( array( 'post_id' => 0 ), $atts, 'epu_deliverable_period' );
+	$post_id = absint( $atts['post_id'] );
+	if ( ! $post_id ) {
+		$post_id = get_the_ID();
+	}
+	if ( ! $post_id || 'epc_deliverable' !== get_post_type( $post_id ) ) {
+		return '';
+	}
+	$start = epu_deliverable_start_date( $post_id );
+	$end   = epu_deliverable_end_date( $post_id );
+	if ( ! $start && ! $end ) {
+		return '';
+	}
+	$format = function ( $date ) {
+		if ( ! $date ) {
+			return '';
+		}
+		return mysql2date( get_option( 'date_format' ), $date );
+	};
+	$start_text = $format( $start );
+	$end_text   = $format( $end );
+	if ( $start_text && $end_text ) {
+		/* translators: 1: start date, 2: end date. */
+		$period = sprintf( _x( '%1$s – %2$s', 'deliverable date range', 'erasmus-project-universal' ), $start_text, $end_text );
+	} else {
+		$period = $start_text ? $start_text : $end_text;
+	}
+	return '<p class="epu-deliverable-period">' . esc_html( $period ) . '</p>';
+}
+add_shortcode( 'epu_deliverable_period', 'epu_deliverable_period_shortcode' );
+
+function epu_deliverable_fallback_svg() {
+	return '<svg class="epu-deliverable-media__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M16 8h21l11 11v37H16z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M37 8v11h11M23 31h18M23 39h18M23 47h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+
+function epu_deliverable_image_html( $post_id, $size = 'medium_large', $link = false ) {
+	$post_id = absint( $post_id );
+	if ( ! $post_id || 'epc_deliverable' !== get_post_type( $post_id ) ) {
+		return '';
+	}
+	$title    = get_the_title( $post_id );
+	$thumb_id = get_post_thumbnail_id( $post_id );
+	if ( $thumb_id ) {
+		$inner = wp_get_attachment_image(
+			$thumb_id,
+			$size,
+			false,
+			array(
+				'class' => 'epu-deliverable-media__img',
+				'alt'   => $title,
+			)
+		);
+	} else {
+		$inner = '<span class="epu-deliverable-media__fallback" aria-hidden="true">' . epu_deliverable_fallback_svg() . '</span>';
+	}
+	if ( $link ) {
+		$attributes = ' class="epu-deliverable-media__link" href="' . esc_url( get_permalink( $post_id ) ) . '"';
+		if ( ! $thumb_id ) {
+			$attributes .= ' aria-label="' . esc_attr( $title ) . '"';
+		}
+		$inner = '<a' . $attributes . '>' . $inner . '</a>';
+	}
+	return '<figure class="wp-block-post-featured-image epu-deliverable-media">' . $inner . '</figure>';
+}
+
+function epu_deliverable_image_shortcode( $atts = array() ) {
+	$atts    = shortcode_atts(
+		array(
+			'post_id' => 0,
+			'size'    => 'medium_large',
+			'link'    => '0',
+		),
+		$atts,
+		'epu_deliverable_image'
+	);
+	$post_id = absint( $atts['post_id'] );
+	if ( ! $post_id ) {
+		$post_id = get_the_ID();
+	}
+	$link = filter_var( $atts['link'], FILTER_VALIDATE_BOOLEAN );
+	return epu_deliverable_image_html( $post_id, sanitize_key( $atts['size'] ), $link );
+}
+add_shortcode( 'epu_deliverable_image', 'epu_deliverable_image_shortcode' );
+
+/**
+ * CTA gallery of published deliverables. Featured images are used when present, otherwise a visual fallback.
+ */
+function epu_deliverables_cta_shortcode( $atts = array() ) {
+	$atts  = shortcode_atts( array( 'limit' => 3 ), $atts, 'epu_deliverables_cta' );
+	$limit = max( 1, min( 6, absint( $atts['limit'] ) ) );
+	$query = new WP_Query(
+		array(
+			'post_type'           => 'epc_deliverable',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $limit,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+	if ( ! $query->have_posts() ) {
+		return '<div class="epu-cta-media epu-cta-media--empty"><span class="epu-deliverable-media__fallback" aria-hidden="true">' . epu_deliverable_fallback_svg() . '</span></div>';
+	}
+	$html = '<div class="epu-cta-media">';
+	foreach ( $query->posts as $deliverable ) {
+		$html .= '<a class="epu-cta-media__item" href="' . esc_url( get_permalink( $deliverable ) ) . '">';
+		$html .= epu_deliverable_image_html( $deliverable->ID, 'medium', false );
+		$html .= '<span class="epu-cta-media__label">' . esc_html( get_the_title( $deliverable ) ) . '</span>';
+		$html .= '</a>';
+	}
+	$html .= '</div>';
+	wp_reset_postdata();
+	return $html;
+}
+add_shortcode( 'epu_deliverables_cta', 'epu_deliverables_cta_shortcode' );
+
+/**
+ * Automatically enrich query cards with partner badges and deliverable media/period.
+ */
+function epu_append_card_details( $block_content, $block ) {
+	if ( is_admin() || empty( $block['blockName'] ) || 'core/post-title' !== $block['blockName'] ) {
+		return $block_content;
+	}
+	$post_id = get_the_ID();
+	if ( ! $post_id || is_singular() ) {
+		return $block_content;
+	}
+	$type = get_post_type( $post_id );
+	if ( 'partner' === $type ) {
+		$block_content .= epu_partner_languages_shortcode( array( 'post_id' => $post_id ) );
+	} elseif ( 'epc_deliverable' === $type ) {
+		if ( ( is_front_page() || is_search() ) && false === strpos( $block_content, 'epu-deliverable-media' ) ) {
+			$block_content = epu_deliverable_image_html( $post_id, 'medium_large', true ) . $block_content;
+		}
+		$block_content .= epu_deliverable_period_shortcode( array( 'post_id' => $post_id ) );
+	}
+	return $block_content;
+}
+add_filter( 'render_block', 'epu_append_card_details', 10, 2 );
+
+function epu_deliverable_featured_image_fallback( $block_content, $block ) {
+	if ( is_admin() || empty( $block['blockName'] ) || 'core/post-featured-image' !== $block['blockName'] ) {
+		return $block_content;
+	}
+	$post_id = get_the_ID();
+	if ( ! $post_id || 'epc_deliverable' !== get_post_type( $post_id ) ) {
+		return $block_content;
+	}
+	if ( false === strpos( $block_content, '<img' ) ) {
+		$link = ! empty( $block['attrs']['isLink'] );
+		return epu_deliverable_image_html( $post_id, 'medium_large', $link );
+	}
+	return $block_content;
+}
+add_filter( 'render_block', 'epu_deliverable_featured_image_fallback', 10, 2 );
+
 require get_template_directory() . '/inc/cri-sync.php';

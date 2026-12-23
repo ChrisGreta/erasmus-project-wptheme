@@ -178,3 +178,10 @@ Les pages juridiques du portail doivent nommer les sites/domaines couverts et le
 Le dépôt ne contient pas WordPress, de base de données ni d’extensions tierces installées. Les vérifications locales se limitent donc au lint PHP, à la validation JSON et aux contrôles statiques ; les tests d’intégration de la checklist nécessitent un Multisite WordPress de recette.
 
 Le test autonome des couleurs et dates peut être lancé avec `php wp-content/plugins/erasmus-project-core/tests/palette-validation.php`.
+
+## Version 1.2.0 — thème
+
+- **Badges de langues des partenaires** sur les fiches et dans les cartes de requête (accueil, archives) via le shortcode `[epu_partner_languages]` et l'enrichissement automatique des cartes ; le profil utilisateur reste géré par le plugin.
+- **Images des livrables** : l'image à la une est reprise dans les cartes de livrables de l'accueil et de la recherche, dans la fiche livrable et dans le bloc CTA `[epu_deliverables_cta limit="3"]`. Un visuel de repli est affiché en l'absence d'image. La période du livrable est rendue par `[epu_deliverable_period]` et ajoutée aux cartes.
+- **CSS par site** : panneau Apparence > Personnaliser > « Erasmus Project site CSS », chargé après le thème et la palette du plugin ; un enfant de thème peut aussi fournir `assets/css/site.css`. Exemple importable : `assets/css/site.css.sample`.
+- La synchronisation CRI (`inc/cri-sync.php`) est conservée.
