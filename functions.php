@@ -362,4 +362,3 @@ function epu_deliverable_featured_image_fallback( $block_content, $block ) {
 }
 add_filter( 'render_block', 'epu_deliverable_featured_image_fallback', 10, 2 );
 
-require get_template_directory() . '/inc/cri-sync.php';
