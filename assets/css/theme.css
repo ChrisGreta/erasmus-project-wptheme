@@ -91,3 +91,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .epu-cta-media__item:hover .epu-deliverable-media__img { transform: scale(1.025); }
 .epu-cta-media__item .epu-deliverable-media__img { transition: transform .25s ease; }
 .epu-cta-media__label { margin-top: .4rem; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+
+/* Creative Commons licence badge on deliverables */
+.epc-license { margin: .65rem 0 0; }
+.epc-license__link { display: inline-block; line-height: 0; border-radius: .25rem; }
+.epc-license__badge { display: block; width: 7.5rem; height: auto; }
+/* EU funding block in the footer */
+.epu-footer__eu { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.epu-footer__eu-logo { padding: .3rem .5rem; max-width: 12rem; max-height: 4rem; width: auto; height: auto; object-fit: contain; border-radius: .25rem; background: #fff; }
+.epu-footer__eu-code { margin: 0; font-size: .9rem; font-weight: 700; }

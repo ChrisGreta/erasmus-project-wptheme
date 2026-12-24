@@ -51,6 +51,9 @@ if ( ! shortcode_exists( 'epc_project_footer' ) ) {
 if ( ! shortcode_exists( 'epc_language_switcher' ) ) {
 	add_shortcode( 'epc_language_switcher', 'epu_empty_companion_shortcode' );
 }
+if ( ! shortcode_exists( 'epc_deliverable_license' ) ) {
+	add_shortcode( 'epc_deliverable_license', 'epu_empty_companion_shortcode' );
+}
 
 function epu_no_results_shortcode() {
 	return '<p>' . esc_html__( 'No items were found.', 'erasmus-project-universal' ) . '</p>';
@@ -335,6 +338,9 @@ function epu_append_card_details( $block_content, $block ) {
 			$block_content = epu_deliverable_image_html( $post_id, 'medium_large', true ) . $block_content;
 		}
 		$block_content .= epu_deliverable_period_shortcode( array( 'post_id' => $post_id ) );
+		if ( function_exists( 'epc_deliverable_license_html' ) ) {
+			$block_content .= epc_deliverable_license_html( $post_id );
+		}
 	}
 	return $block_content;
 }
