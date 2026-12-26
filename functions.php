@@ -314,7 +314,7 @@ function epu_deliverable_period_shortcode( $atts = array() ) {
 	$end_text   = $format( $end );
 	if ( $start_text && $end_text ) {
 		/* translators: 1: start date, 2: end date. */
-		$period = sprintf( _x( '%1$s – %2$s', 'deliverable date range', 'erasmus-project-universal' ), $start_text, $end_text );
+		$period = sprintf( _x( '%1$s â %2$s', 'deliverable date range', 'erasmus-project-universal' ), $start_text, $end_text );
 	} else {
 		$period = $start_text ? $start_text : $end_text;
 	}
@@ -527,3 +527,36 @@ function epu_enqueue_counters() {
 	wp_enqueue_script( 'epu-counters', get_theme_file_uri( 'assets/js/counters.js' ), array(), $version, true );
 }
 add_action( 'wp_enqueue_scripts', 'epu_enqueue_counters', 20 );
+
+/**
+ * Intro slider script: progressively enhances the cover-based slider
+ * (arrows, dots, keyboard, swipe, autoplay with pause, reduced motion aware).
+ */
+function epu_enqueue_slider() {
+	$theme   = wp_get_theme();
+	$version = $theme->get( 'Version' );
+	$file    = get_theme_file_path( 'assets/js/slider.js' );
+	if ( is_readable( $file ) ) {
+		wp_register_script( 'epu-slider', false, array(), $version, true );
+		wp_enqueue_script( 'epu-slider' );
+		wp_add_inline_script(
+			'epu-slider',
+			'window.epuSliderL10n = ' . wp_json_encode(
+				array(
+					'region' => __( 'Featured slides', 'erasmus-project-universal' ),
+					'slide'  => __( 'Slide %1$d of %2$d', 'erasmus-project-universal' ),
+					'prev'   => __( 'Previous slide', 'erasmus-project-universal' ),
+					'next'   => __( 'Next slide', 'erasmus-project-universal' ),
+					'goTo'   => __( 'Go to slide %d', 'erasmus-project-universal' ),
+					'pause'  => __( 'Pause slideshow', 'erasmus-project-universal' ),
+					'play'   => __( 'Play slideshow', 'erasmus-project-universal' ),
+				)
+			) . ';',
+			'before'
+		);
+		wp_add_inline_script( 'epu-slider', (string) file_get_contents( $file ) );
+		return;
+	}
+	wp_enqueue_script( 'epu-slider', get_theme_file_uri( 'assets/js/slider.js' ), array(), $version, true );
+}
+add_action( 'wp_enqueue_scripts', 'epu_enqueue_slider', 20 );
