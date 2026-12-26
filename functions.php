@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function epu_setup() {
 	load_theme_textdomain( 'erasmus-project-universal', get_template_directory() . '/languages' );
 	add_theme_support( 'title-tag' );
+	add_theme_support( 'custom-logo', array( 'height' => 160, 'width' => 320, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'responsive-embeds' );
@@ -72,6 +73,23 @@ function epu_skip_link() {
 	echo '<a class="epu-skip-link" href="#main-content">' . esc_html__( 'Skip to content', 'erasmus-project-universal' ) . '</a>';
 }
 add_action( 'wp_body_open', 'epu_skip_link' );
+
+/**
+ * Use the project logo chosen in the assistant as the site logo when none is set in the Customizer.
+ */
+function epu_project_custom_logo( $value ) {
+	if ( $value ) {
+		return $value;
+	}
+	if ( function_exists( 'epc_get_settings' ) ) {
+		$settings = epc_get_settings();
+		if ( is_array( $settings ) && ! empty( $settings['project_logo_id'] ) ) {
+			return absint( $settings['project_logo_id'] );
+		}
+	}
+	return $value;
+}
+add_filter( 'theme_mod_custom_logo', 'epu_project_custom_logo' );
 
 /**
  * Floating accessibility toolbar, same controls as the CRI theme.
