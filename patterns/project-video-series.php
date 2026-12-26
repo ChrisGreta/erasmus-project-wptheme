@@ -1,1 +1,91 @@
-PD9waHAKLyoqCiAqIFRpdGxlOiBJbnRlcnZpZXcgc2VyaWVzIOKAlCB0aHJlZSB2aWRlbyBjYXJkcwogKiBTbHVnOiBlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsL3Byb2plY3QtdmlkZW8tc2VyaWVzCiAqIENhdGVnb3JpZXM6IGZlYXR1cmVkLCBwYWdlcwogKiBLZXl3b3JkczogaW50ZXJ2aWV3cywgc2VyaWVzLCB2aWRlbywgY2FyZHMsIGNvbHVtbnMKICogQmxvY2sgVHlwZXM6IGNvcmUvcG9zdC1jb250ZW50CiAqIFZpZXdwb3J0IFdpZHRoOiAxNDAwCiAqLwokZXBjX3ZpZGVvX3JhdyA9IGZ1bmN0aW9uX2V4aXN0cyggJ2VwY19kZW1vX2ltYWdlX3VybCcgKSA/IGVwY19kZW1vX2ltYWdlX3VybCggJ2RlbW8tdmlkZW8tMTI4MHg3MjAubXA0JyApIDogJyc7CiRlcGNfdmlkZW8gPSBlc2NfdXJsKCAkZXBjX3ZpZGVvX3JhdyApOwokZXBjX3Bvc3Rlcl9tYWluX3JhdyA9IGZ1bmN0aW9uX2V4aXN0cyggJ2VwY19kZW1vX2ltYWdlX3VybCcgKSA/IGVwY19kZW1vX2ltYWdlX3VybCggJ2RlbW8tdmlkZW8tcG9zdGVyLTEyODB4NzIwLmpwZycgKSA6ICcnOwokZXBjX3Bvc3Rlcl9tYWluID0gZXNjX3VybCggJGVwY19wb3N0ZXJfbWFpbl9yYXcgKTsKJGVwY19wb3N0ZXJfMV9yYXcgPSBmdW5jdGlvbl9leGlzdHMoICdlcGNfZGVtb19pbWFnZV91cmwnICkgPyBlcGNfZGVtb19pbWFnZV91cmwoICdkZW1vLWludGVydmlldy1wb3N0ZXItMS0xMjgweDcyMC5qcGcnICkgOiAnJzsKJGVwY19wb3N0ZXJfMSA9IGVzY191cmwoICRlcGNfcG9zdGVyXzFfcmF3ICk7CiRlcGNfcG9zdGVyXzJfcmF3ID0gZnVuY3Rpb25fZXhpc3RzKCAnZXBjX2RlbW9faW1hZ2VfdXJsJyApID8gZXBjX2RlbW9faW1hZ2VfdXJsKCAnZGVtby1pbnRlcnZpZXctcG9zdGVyLTItMTI4MHg3MjAuanBnJyApIDogJyc7CiRlcGNfcG9zdGVyXzIgPSBlc2NfdXJsKCAkZXBjX3Bvc3Rlcl8yX3JhdyApOwokZXBjX3Bvc3Rlcl8zX3JhdyA9IGZ1bmN0aW9uX2V4aXN0cyggJ2VwY19kZW1vX2ltYWdlX3VybCcgKSA/IGVwY19kZW1vX2ltYWdlX3VybCggJ2RlbW8taW50ZXJ2aWV3LXBvc3Rlci0zLTEyODB4NzIwLmpwZycgKSA6ICcnOwokZXBjX3Bvc3Rlcl8zID0gZXNjX3VybCggJGVwY19wb3N0ZXJfM19yYXcgKTsKPz4KPCEtLSB3cDpncm91cCB7ImFsaWduIjoid2lkZSIsImNsYXNzTmFtZSI6ImVwYy1wYXR0ZXJuLXZpZGVvLXNlcmllcyIsImxheW91dCI6eyJ0eXBlIjoiZGVmYXVsdCJ9fSAtLT4KPGRpdiBjbGFzcz0id3AtYmxvY2stZ3JvdXAgYWxpZ253aWRlIGVwYy1wYXR0ZXJuLXZpZGVvLXNlcmllcyI+PCEtLSB3cDpwYXJhZ3JhcGggeyJjbGFzc05hbWUiOiJlcGMtcGF0dGVybi1leWVicm93In0gLS0+CjxwIGNsYXNzPSJlcGMtcGF0dGVybi1leWVicm93Ij48P3BocCBlc2NfaHRtbF9lKCAnSW50ZXJ2aWV3IHNlcmllcycsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PjwvcD4KPCEtLSAvd3A6cGFyYWdyYXBoIC0tPgoKPCEtLSB3cDpoZWFkaW5nIHsibGV2ZWwiOjJ9IC0tPgo8aDIgY2xhc3M9IndwLWJsb2NrLWhlYWRpbmciPjw/cGhwIGVzY19odG1sX2UoICdUaHJlZSBpbnRlcnZpZXdzIGluIGEgdmlkZW8gZ3JpZCcsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PjwvaDI+CjwhLS0gL3dwOmhlYWRpbmcgLS0+Cgo8IS0tIHdwOnBhcmFncmFwaCAtLT4KPHA+PD9waHAgZXNjX2h0bWxfZSggJ1VzZSB0aGlzIHNlcmllcyB0byBwcmVzZW50IHNldmVyYWwgc2hvcnQgaW50ZXJ2aWV3cywgdGVzdGltb25pYWxzIG9yIHBhcnRuZXIgbWVzc2FnZXMuIEVhY2ggY2FyZCBjYW4gYmUgcmVwbGFjZWQgd2l0aCBhIGRpZmZlcmVudCB2aWRlby4nLCAnZXJhc211cy1wcm9qZWN0LXVuaXZlcnNhbCcgKTsgPz48L3A+CjwhLS0gL3dwOnBhcmFncmFwaCAtLT4KCjwhLS0gd3A6Y29sdW1ucyAtLT4KPGRpdiBjbGFzcz0id3AtYmxvY2stY29sdW1ucyI+PCEtLSB3cDpjb2x1bW4geyJjbGFzc05hbWUiOiJlcGMtcGF0dGVybi12aWRlby1jYXJkIn0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWNvbHVtbiBlcGMtcGF0dGVybi12aWRlby1jYXJkIj48IS0tIHdwOnZpZGVvIHsic3JjIjoiPD9waHAgZWNobyAkZXBjX3ZpZGVvX3JhdzsgPz4iLCJwb3N0ZXIiOiI8P3BocCBlY2hvICRlcGNfcG9zdGVyXzFfcmF3OyA/PiIsImNsYXNzTmFtZSI6ImVwYy1wYXR0ZXJuLXZpZGVvLWNhcmRfX3BsYXllciJ9IC0tPgo8ZmlndXJlIGNsYXNzPSJ3cC1ibG9jay12aWRlbyBlcGMtcGF0dGVybi12aWRlby1jYXJkX19wbGF5ZXIiPjx2aWRlbyBjb250cm9scyBwb3N0ZXI9Ijw/cGhwIGVjaG8gJGVwY19wb3N0ZXJfMTsgPz4iIHNyYz0iPD9waHAgZWNobyAkZXBjX3ZpZGVvOyA/PiIgd2lkdGg9IjEyODAiIGhlaWdodD0iNzIwIiBwcmVsb2FkPSJtZXRhZGF0YSIgcGxheXNpbmxpbmU+PC92aWRlbz48L2ZpZ3VyZT4KPCEtLSAvd3A6dmlkZW8gLS0+Cgo8IS0tIHdwOmdyb3VwIHsiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tdmlkZW8tY2FyZF9fYm9keSIsImxheW91dCI6eyJ0eXBlIjoiZGVmYXVsdCJ9fSAtLT4KPGRpdiBjbGFzcz0id3AtYmxvY2stZ3JvdXAgZXBjLXBhdHRlcm4tdmlkZW8tY2FyZF9fYm9keSI+PCEtLSB3cDpwYXJhZ3JhcGggeyJjbGFzc05hbWUiOiJlcGMtcGF0dGVybi12aWRlby1tZXRhIn0gLS0+CjxwIGNsYXNzPSJlcGMtcGF0dGVybi12aWRlby1tZXRhIj48P3BocCBlc2NfaHRtbF9lKCAnTGVhcm5lciB2b2ljZScsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PjwvcD4KPCEtLSAvd3A6cGFyYWdyYXBoIC0tPgoKPCEtLSB3cDpoZWFkaW5nIHsibGV2ZWwiOjN9IC0tPgo8aDMgY2xhc3M9IndwLWJsb2NrLWhlYWRpbmciPjw/cGhwIGVzY19odG1sX2UoICdJbnRlcnZpZXcgd2l0aCBhIGxlYXJuZXInLCAnZXJhc211cy1wcm9qZWN0LXVuaXZlcnNhbCcgKTsgPz48L2gzPgo8IS0tIC93cDpoZWFkaW5nIC0tPgoKPCEtLSB3cDpwYXJhZ3JhcGggLS0+CjxwPjw/cGhwIGVzY19odG1sX2UoICdTaG9ydCBkZXNjcmlwdGlvbiBvZiB0aGUgaW50ZXJ2aWV3LCB0aGUgbWFpbiB0b3BpYyBhbmQgd2hvIHRvb2sgcGFydC4nLCAnZXJhc211cy1wcm9qZWN0LXVuaXZlcnNhbCcgKTsgPz48L3A+CjwhLS0gL3dwOnBhcmFncmFwaCAtLT48L2Rpdj4KPCEtLSAvd3A6Z3JvdXAgLS0+PC9kaXY+CjwhLS0gL3dwOmNvbHVtbiAtLT48IS0tIHdwOmNvbHVtbiB7ImNsYXNzTmFtZSI6ImVwYy1wYXR0ZXJuLXZpZGVvLWNhcmQifSAtLT4KPGRpdiBjbGFzcz0id3AtYmxvY2stY29sdW1uIGVwYy1wYXR0ZXJuLXZpZGVvLWNhcmQiPjwhLS0gd3A6dmlkZW8geyJzcmMiOiI8P3BocCBlY2hvICRlcGNfdmlkZW9fcmF3OyA/PiIsInBvc3RlciI6Ijw/cGhwIGVjaG8gJGVwY19wb3N0ZXJfMl9yYXc7ID8+IiwiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tdmlkZW8tY2FyZF9fcGxheWVyIn0gLS0+CjxmaWd1cmUgY2xhc3M9IndwLWJsb2NrLXZpZGVvIGVwYy1wYXR0ZXJuLXZpZGVvLWNhcmRfX3BsYXllciI+PHZpZGVvIGNvbnRyb2xzIHBvc3Rlcj0iPD9waHAgZWNobyAkZXBjX3Bvc3Rlcl8yOyA/PiIgc3JjPSI8P3BocCBlY2hvICRlcGNfdmlkZW87ID8+IiB3aWR0aD0iMTI4MCIgaGVpZ2h0PSI3MjAiIHByZWxvYWQ9Im1ldGFkYXRhIiBwbGF5c2lubGluZT48L3ZpZGVvPjwvZmlndXJlPgo8IS0tIC93cDp2aWRlbyAtLT4KCjwhLS0gd3A6Z3JvdXAgeyJjbGFzc05hbWUiOiJlcGMtcGF0dGVybi12aWRlby1jYXJkX19ib2R5IiwibGF5b3V0Ijp7InR5cGUiOiJkZWZhdWx0In19IC0tPgo8ZGl2IGNsYXNzPSJ3cC1ibG9jay1ncm91cCBlcGMtcGF0dGVybi12aWRlby1jYXJkX19ib2R5Ij48IS0tIHdwOnBhcmFncmFwaCB7ImNsYXNzTmFtZSI6ImVwYy1wYXR0ZXJuLXZpZGVvLW1ldGEifSAtLT4KPHAgY2xhc3M9ImVwYy1wYXR0ZXJuLXZpZGVvLW1ldGEiPjw/cGhwIGVzY19odG1sX2UoICdUcmFpbmVyIHZvaWNlJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9wPgo8IS0tIC93cDpwYXJhZ3JhcGggLS0+Cgo8IS0tIHdwOmhlYWRpbmcgeyJsZXZlbCI6M30gLS0+CjxoMyBjbGFzcz0id3AtYmxvY2staGVhZGluZyI+PD9waHAgZXNjX2h0bWxfZSggJ0ludGVydmlldyB3aXRoIGEgdHJhaW5lcicsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PjwvaDM+CjwhLS0gL3dwOmhlYWRpbmcgLS0+Cgo8IS0tIHdwOnBhcmFncmFwaCAtLT4KPHA+PD9waHAgZXNjX2h0bWxfZSggJ1Nob3J0IGRlc2NyaXB0aW9uIG9mIHRoZSBpbnRlcnZpZXcsIHRoZSBtYWluIHRvcGljIGFuZCB3aG8gdG9vayBwYXJ0LicsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PjwvcD4KPCEtLSAvd3A6cGFyYWdyYXBoIC0tPjwvZGl2Pgo8IS0tIC93cDpncm91cCAtLT48L2Rpdj4KPCEtLSAvd3A6Y29sdW1uIC0tPjwhLS0gd3A6Y29sdW1uIHsiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tdmlkZW8tY2FyZCJ9IC0tPgo8ZGl2IGNsYXNzPSJ3cC1ibG9jay1jb2x1bW4gZXBjLXBhdHRlcm4tdmlkZW8tY2FyZCI+PCEtLSB3cDp2aWRlbyB7InNyYyI6Ijw/cGhwIGVjaG8gJGVwY192aWRlb19yYXc7ID8+IiwicG9zdGVyIjoiPD9waHAgZWNobyAkZXBjX3Bvc3Rlcl8zX3JhdzsgPz4iLCJjbGFzc05hbWUiOiJlcGMtcGF0dGVybi12aWRlby1jYXJkX19wbGF5ZXIifSAtLT4KPGZpZ3VyZSBjbGFzcz0id3AtYmxvY2stdmlkZW8gZXBjLXBhdHRlcm4tdmlkZW8tY2FyZF9fcGxheWVyIj48dmlkZW8gY29udHJvbHMgcG9zdGVyPSI8P3BocCBlY2hvICRlcGNfcG9zdGVyXzM7ID8+IiBzcmM9Ijw/cGhwIGVjaG8gJGVwY192aWRlbzsgPz4iIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjcyMCIgcHJlbG9hZD0ibWV0YWRhdGEiIHBsYXlzaW5saW5lPjwvdmlkZW8+PC9maWd1cmU+CjwhLS0gL3dwOnZpZGVvIC0tPgoKPCEtLSB3cDpncm91cCB7ImNsYXNzTmFtZSI6ImVwYy1wYXR0ZXJuLXZpZGVvLWNhcmRfX2JvZHkiLCJsYXlvdXQiOnsidHlwZSI6ImRlZmF1bHQifX0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIGVwYy1wYXR0ZXJuLXZpZGVvLWNhcmRfX2JvZHkiPjwhLS0gd3A6cGFyYWdyYXBoIHsiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tdmlkZW8tbWV0YSJ9IC0tPgo8cCBjbGFzcz0iZXBjLXBhdHRlcm4tdmlkZW8tbWV0YSI+PD9waHAgZXNjX2h0bWxfZSggJ1BhcnRuZXIgdm9pY2UnLCAnZXJhc211cy1wcm9qZWN0LXVuaXZlcnNhbCcgKTsgPz48L3A+CjwhLS0gL3dwOnBhcmFncmFwaCAtLT4KCjwhLS0gd3A6aGVhZGluZyB7ImxldmVsIjozfSAtLT4KPGgzIGNsYXNzPSJ3cC1ibG9jay1oZWFkaW5nIj48P3BocCBlc2NfaHRtbF9lKCAnSW50ZXJ2aWV3IHdpdGggYSBwYXJ0bmVyJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9oMz4KPCEtLSAvd3A6aGVhZGluZyAtLT4KCjwhLS0gd3A6cGFyYWdyYXBoIC0tPgo8cD48P3BocCBlc2NfaHRtbF9lKCAnU2hvcnQgZGVzY3JpcHRpb24gb2YgdGhlIGludGVydmlldywgdGhlIG1haW4gdG9waWMgYW5kIHdobyB0b29rIHBhcnQuJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9wPgo8IS0tIC93cDpwYXJhZ3JhcGggLS0+PC9kaXY+CjwhLS0gL3dwOmdyb3VwIC0tPjwvZGl2Pgo8IS0tIC93cDpjb2x1bW4gLS0+PC9kaXY+CjwhLS0gL3dwOmNvbHVtbnMgLS0+PC9kaXY+CjwhLS0gL3dwOmdyb3VwIC0tPg==
+<?php
+/**
+ * Title: Interview series — three video cards
+ * Slug: erasmus-project-universal/project-video-series
+ * Categories: featured, pages
+ * Keywords: interviews, series, video, cards, columns
+ * Block Types: core/post-content
+ * Viewport Width: 1400
+ */
+$epc_video_raw = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url( 'demo-video-1280x720.mp4' ) : '';
+$epc_video = esc_url( $epc_video_raw );
+$epc_poster_main_raw = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url( 'demo-video-poster-1280x720.jpg' ) : '';
+$epc_poster_main = esc_url( $epc_poster_main_raw );
+$epc_poster_1_raw = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url( 'demo-interview-poster-1-1280x720.jpg' ) : '';
+$epc_poster_1 = esc_url( $epc_poster_1_raw );
+$epc_poster_2_raw = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url( 'demo-interview-poster-2-1280x720.jpg' ) : '';
+$epc_poster_2 = esc_url( $epc_poster_2_raw );
+$epc_poster_3_raw = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url( 'demo-interview-poster-3-1280x720.jpg' ) : '';
+$epc_poster_3 = esc_url( $epc_poster_3_raw );
+?>
+<!-- wp:group {"align":"wide","className":"epc-pattern-video-series","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide epc-pattern-video-series"><!-- wp:paragraph {"className":"epc-pattern-eyebrow"} -->
+<p class="epc-pattern-eyebrow"><?php esc_html_e( 'Interview series', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Three interviews in a video grid', 'erasmus-project-universal' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Use this series to present several short interviews, testimonials or partner messages. Each card can be replaced with a different video.', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"className":"epc-pattern-video-card"} -->
+<div class="wp-block-column epc-pattern-video-card"><!-- wp:video {"src":"<?php echo $epc_video_raw; ?>","poster":"<?php echo $epc_poster_1_raw; ?>","className":"epc-pattern-video-card__player"} -->
+<figure class="wp-block-video epc-pattern-video-card__player"><video controls poster="<?php echo $epc_poster_1; ?>" src="<?php echo $epc_video; ?>" width="1280" height="720" preload="metadata" playsinline></video></figure>
+<!-- /wp:video -->
+
+<!-- wp:group {"className":"epc-pattern-video-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group epc-pattern-video-card__body"><!-- wp:paragraph {"className":"epc-pattern-video-meta"} -->
+<p class="epc-pattern-video-meta"><?php esc_html_e( 'Learner voice', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Interview with a learner', 'erasmus-project-universal' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Short description of the interview, the main topic and who took part.', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --><!-- wp:column {"className":"epc-pattern-video-card"} -->
+<div class="wp-block-column epc-pattern-video-card"><!-- wp:video {"src":"<?php echo $epc_video_raw; ?>","poster":"<?php echo $epc_poster_2_raw; ?>","className":"epc-pattern-video-card__player"} -->
+<figure class="wp-block-video epc-pattern-video-card__player"><video controls poster="<?php echo $epc_poster_2; ?>" src="<?php echo $epc_video; ?>" width="1280" height="720" preload="metadata" playsinline></video></figure>
+<!-- /wp:video -->
+
+<!-- wp:group {"className":"epc-pattern-video-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group epc-pattern-video-card__body"><!-- wp:paragraph {"className":"epc-pattern-video-meta"} -->
+<p class="epc-pattern-video-meta"><?php esc_html_e( 'Trainer voice', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Interview with a trainer', 'erasmus-project-universal' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Short description of the interview, the main topic and who took part.', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --><!-- wp:column {"className":"epc-pattern-video-card"} -->
+<div class="wp-block-column epc-pattern-video-card"><!-- wp:video {"src":"<?php echo $epc_video_raw; ?>","poster":"<?php echo $epc_poster_3_raw; ?>","className":"epc-pattern-video-card__player"} -->
+<figure class="wp-block-video epc-pattern-video-card__player"><video controls poster="<?php echo $epc_poster_3; ?>" src="<?php echo $epc_video; ?>" width="1280" height="720" preload="metadata" playsinline></video></figure>
+<!-- /wp:video -->
+
+<!-- wp:group {"className":"epc-pattern-video-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group epc-pattern-video-card__body"><!-- wp:paragraph {"className":"epc-pattern-video-meta"} -->
+<p class="epc-pattern-video-meta"><?php esc_html_e( 'Partner voice', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Interview with a partner', 'erasmus-project-universal' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Short description of the interview, the main topic and who took part.', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->

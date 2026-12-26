@@ -1,1 +1,39 @@
-PD9waHAKLyoqCiAqIFRpdGxlOiBQb3J0cmFpdCBhbmQgcXVvdGUg4oCUIHRlc3RpbW9uaWFsCiAqIFNsdWc6IGVyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwvcHJvamVjdC1wb3J0cmFpdC1xdW90ZQogKiBDYXRlZ29yaWVzOiBmZWF0dXJlZCwgcGFnZXMKICogS2V5d29yZHM6IHF1b3RlLCBwb3J0cmFpdCwgdGVzdGltb25pYWwsIGltYWdlLCBjb2x1bW5zCiAqIEJsb2NrIFR5cGVzOiBjb3JlL3Bvc3QtY29udGVudAogKiBWaWV3cG9ydCBXaWR0aDogMTQwMAogKi8KJGVwY19kZW1vX2Jhc2UgPSBmdW5jdGlvbl9leGlzdHMoICdlcGNfZGVtb19pbWFnZV91cmwnICkgPyBlcGNfZGVtb19pbWFnZV91cmwoKSA6ICcnOwokZXBjX2RlbW9fd29ya3Nob3AgPSBlc2NfdXJsKCAkZXBjX2RlbW9fYmFzZSAuICdkZW1vLXdvcmtzaG9wLTEyMDB4ODAwLmpwZycgKTsKJGVwY19kZW1vX2NvYWNoaW5nID0gZXNjX3VybCggJGVwY19kZW1vX2Jhc2UgLiAnZGVtby1jb2FjaGluZy0xMjAweDgwMC5qcGcnICk7CiRlcGNfZGVtb19jbGFzc3Jvb20gPSBlc2NfdXJsKCAkZXBjX2RlbW9fYmFzZSAuICdkZW1vLWNsYXNzcm9vbS0xMjAweDgwMC5qcGcnICk7CiRlcGNfZGVtb19wb3J0cmFpdCA9IGVzY191cmwoICRlcGNfZGVtb19iYXNlIC4gJ2RlbW8tcG9ydHJhaXQtODAweDgwMC5qcGcnICk7CiRlcGNfZGVtb19wYXJ0bmVycyA9IGVzY191cmwoICRlcGNfZGVtb19iYXNlIC4gJ2RlbW8tcGFydG5lcnMtMTYwMHg5MDAuanBnJyApOwo/Pgo8IS0tIHdwOmdyb3VwIHsiYWxpZ24iOiJ3aWRlIiwiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tcG9ydHJhaXQtcXVvdGUiLCJsYXlvdXQiOnsidHlwZSI6ImRlZmF1bHQifX0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIGFsaWdud2lkZSBlcGMtcGF0dGVybi1wb3J0cmFpdC1xdW90ZSI+PCEtLSB3cDpjb2x1bW5zIHsidmVydGljYWxBbGlnbm1lbnQiOiJjZW50ZXIifSAtLT4KPGRpdiBjbGFzcz0id3AtYmxvY2stY29sdW1ucyBhcmUtdmVydGljYWxseS1hbGlnbmVkLWNlbnRlciI+PCEtLSB3cDpjb2x1bW4geyJ2ZXJ0aWNhbEFsaWdubWVudCI6ImNlbnRlciIsIndpZHRoIjoiMzglIn0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWNvbHVtbiBpcy12ZXJ0aWNhbGx5LWFsaWduZWQtY2VudGVyIiBzdHlsZT0iZmxleC1iYXNpczozOCUiPjwhLS0gd3A6aW1hZ2UgeyJzaXplU2x1ZyI6ImZ1bGwiLCJsaW5rRGVzdGluYXRpb24iOiJub25lIiwiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tbWVkaWEgZXBjLXBhdHRlcm4tbWVkaWEtLXBvcnRyYWl0In0gLS0+CjxmaWd1cmUgY2xhc3M9IndwLWJsb2NrLWltYWdlIHNpemUtZnVsbCBlcGMtcGF0dGVybi1tZWRpYSBlcGMtcGF0dGVybi1tZWRpYS0tcG9ydHJhaXQiPjxpbWcgc3JjPSI8P3BocCBlY2hvICRlcGNfZGVtb19wb3J0cmFpdDsgPz4iIGFsdD0iPD9waHAgZXNjX2F0dHJfZSggJ0RlbW8gcG9ydHJhaXQgODAwIGJ5IDgwMCBwaXhlbHMsIHJlcGxhY2Ugd2l0aCB5b3VyIG93biBwaG90bycsICdlcmFzbXVzLXByb2plY3QtdW5pdmVyc2FsJyApOyA/PiIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiLz48ZmlnY2FwdGlvbiBjbGFzcz0id3AtZWxlbWVudC1jYXB0aW9uIj48P3BocCBlc2NfaHRtbF9lKCAnRGVtbyBpbWFnZSA4MDAgw5cgODAwIHB4IOKAlCByZXBsYWNlIHdpdGggeW91ciBvd24gcG9ydHJhaXQuJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9maWdjYXB0aW9uPjwvZmlndXJlPgo8IS0tIC93cDppbWFnZSAtLT48L2Rpdj4KPCEtLSAvd3A6Y29sdW1uIC0tPgoKPCEtLSB3cDpjb2x1bW4geyJ2ZXJ0aWNhbEFsaWdubWVudCI6ImNlbnRlciIsIndpZHRoIjoiNjIlIn0gLS0+CjxkaXYgY2xhc3M9IndwLWJsb2NrLWNvbHVtbiBpcy12ZXJ0aWNhbGx5LWFsaWduZWQtY2VudGVyIiBzdHlsZT0iZmxleC1iYXNpczo2MiUiPjwhLS0gd3A6cGFyYWdyYXBoIHsiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tZXllYnJvdyJ9IC0tPgo8cCBjbGFzcz0iZXBjLXBhdHRlcm4tZXllYnJvdyI+PD9waHAgZXNjX2h0bWxfZSggJ1BhcnRpY2lwYW50IHZvaWNlJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9wPgo8IS0tIC93cDpwYXJhZ3JhcGggLS0+Cgo8IS0tIHdwOnF1b3RlIHsiY2xhc3NOYW1lIjoiZXBjLXBhdHRlcm4tcXVvdGUifSAtLT4KPGJsb2NrcXVvdGUgY2xhc3M9IndwLWJsb2NrLXF1b3RlIGVwYy1wYXR0ZXJuLXF1b3RlIj48cD48P3BocCBlc2NfaHRtbF9lKCAn4oCcV3JpdGUgYSBzaG9ydCB0ZXN0aW1vbmlhbCBoZXJlLiBPbmUgb3IgdHdvIHNlbnRlbmNlcyBhcmUgZW5vdWdoIHRvIHNob3cgdGhlIGh1bWFuIGltcGFjdCBvZiB0aGUgcHJvamVjdC7igJ0nLCAnZXJhc211cy1wcm9qZWN0LXVuaXZlcnNhbCcgKTsgPz48L3A+PGNpdGU+PD9waHAgZXNjX2h0bWxfZSggJ0ZpcnN0IG5hbWUsIHJvbGUgb3Igb3JnYW5pc2F0aW9uJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9jaXRlPjwvYmxvY2txdW90ZT4KPCEtLSAvd3A6cXVvdGUgLS0+Cgo8IS0tIHdwOnBhcmFncmFwaCAtLT4KPHA+PD9waHAgZXNjX2h0bWxfZSggJ0FkZCBhIGxpdHRsZSBjb250ZXh0IGJlbG93IHRoZSBxdW90ZSwgZm9yIGV4YW1wbGUgdGhlIGFjdGl2aXR5IHdoZXJlIHRoZSBwZXJzb24gdG9vayBwYXJ0LCBvciBhIGxpbmsgdG8gYSBsb25nZXIgc3RvcnkuJywgJ2VyYXNtdXMtcHJvamVjdC11bml2ZXJzYWwnICk7ID8+PC9wPgo8IS0tIC93cDpwYXJhZ3JhcGggLS0+PC9kaXY+CjwhLS0gL3dwOmNvbHVtbiAtLT48L2Rpdj4KPCEtLSAvd3A6Y29sdW1ucyAtLT48L2Rpdj4KPCEtLSAvd3A6Z3JvdXAgLS0+
+<?php
+/**
+ * Title: Portrait and quote — testimonial
+ * Slug: erasmus-project-universal/project-portrait-quote
+ * Categories: featured, pages
+ * Keywords: quote, portrait, testimonial, image, columns
+ * Block Types: core/post-content
+ * Viewport Width: 1400
+ */
+$epc_demo_base = function_exists( 'epc_demo_image_url' ) ? epc_demo_image_url() : '';
+$epc_demo_workshop = esc_url( $epc_demo_base . 'demo-workshop-1200x800.jpg' );
+$epc_demo_coaching = esc_url( $epc_demo_base . 'demo-coaching-1200x800.jpg' );
+$epc_demo_classroom = esc_url( $epc_demo_base . 'demo-classroom-1200x800.jpg' );
+$epc_demo_portrait = esc_url( $epc_demo_base . 'demo-portrait-800x800.jpg' );
+$epc_demo_partners = esc_url( $epc_demo_base . 'demo-partners-1600x900.jpg' );
+?>
+<!-- wp:group {"align":"wide","className":"epc-pattern-portrait-quote","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide epc-pattern-portrait-quote"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"38%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:38%"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"epc-pattern-media epc-pattern-media--portrait"} -->
+<figure class="wp-block-image size-full epc-pattern-media epc-pattern-media--portrait"><img src="<?php echo $epc_demo_portrait; ?>" alt="<?php esc_attr_e( 'Demo portrait 800 by 800 pixels, replace with your own photo', 'erasmus-project-universal' ); ?>" width="800" height="800"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Demo image 800 × 800 px — replace with your own portrait.', 'erasmus-project-universal' ); ?></figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"62%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:62%"><!-- wp:paragraph {"className":"epc-pattern-eyebrow"} -->
+<p class="epc-pattern-eyebrow"><?php esc_html_e( 'Participant voice', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"epc-pattern-quote"} -->
+<blockquote class="wp-block-quote epc-pattern-quote"><p><?php esc_html_e( '“Write a short testimonial here. One or two sentences are enough to show the human impact of the project.”', 'erasmus-project-universal' ); ?></p><cite><?php esc_html_e( 'First name, role or organisation', 'erasmus-project-universal' ); ?></cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Add a little context below the quote, for example the activity where the person took part, or a link to a longer story.', 'erasmus-project-universal' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
