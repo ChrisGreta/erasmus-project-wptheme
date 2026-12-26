@@ -743,3 +743,29 @@ html.epu-reduce-motion *, html.epu-reduce-motion *::before, html.epu-reduce-moti
   .epc-pattern-photo-cards .wp-block-columns, .epc-pattern-photo-gallery .wp-block-columns, .epc-pattern-video-series .wp-block-columns { flex-direction: column; }
   .epc-pattern-photo-cards .wp-block-column, .epc-pattern-photo-gallery .wp-block-column, .epc-pattern-video-series .wp-block-column { flex-basis: auto !important; width: 100%; }
 }
+
+
+/* Contact CTA — single column, no coordination card */
+.epc-contact-grid.epc-contact-grid--cta { grid-template-columns: minmax(0, 1fr); }
+.epc-contact-grid.epc-contact-grid--cta .epc-contact-copy { max-width: 48rem; }
+
+/* Footer newsletter subscription */
+.epu-footer__newsletter { flex: 1 1 21rem; max-width: 29rem; }
+.epc-newsletter__title { margin: 0 0 .4rem; color: var(--epu-on-secondary); font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+.epc-newsletter__intro { margin: 0 0 .85rem; color: rgba(255,255,255,.82); font-size: .9rem; line-height: 1.5; }
+.epc-newsletter__form { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.epc-newsletter__field { flex: 1 1 13rem; min-width: 0; }
+.epc-newsletter__input { width: 100%; min-height: 2.9rem; padding: .68rem .95rem; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; color: var(--epu-on-secondary); background: rgba(255,255,255,.1); font: inherit; font-size: .9rem; line-height: 1.3; }
+.epc-newsletter__input::placeholder { color: rgba(255,255,255,.68); opacity: 1; }
+.epc-newsletter__input:focus { color: #123b63; background: #fff; }
+.epc-newsletter__button { min-height: 2.9rem; padding: .68rem 1.15rem; border: 0; cursor: pointer; font: inherit; font-size: .88rem; }
+.epc-newsletter__consent { flex-basis: 100%; margin: .1rem 0 0; color: rgba(255,255,255,.62); font-size: .72rem; line-height: 1.45; }
+.epc-newsletter__status { margin: 0 0 .65rem; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.22); border-radius: .7rem; color: #fff; background: rgba(255,255,255,.12); font-size: .82rem; font-weight: 600; }
+.epc-newsletter__status--error { border-color: rgba(255,205,120,.75); }
+.epc-newsletter__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+html.epu-contrast .epc-newsletter__input { color: #fff; background: #000; border: 2px solid #fff; }
+html.epu-contrast .epc-newsletter__input:focus { color: #000; background: #fff; }
+@media (max-width: 700px) {
+	.epu-footer__inner { flex-direction: column; }
+	.epu-footer__newsletter { width: 100%; max-width: none; }
+}
