@@ -771,9 +771,103 @@ html.epu-contrast .epc-newsletter__input:focus { color: #000; background: #fff; 
 }
 
 
-/* ===== Mobile navigation overlay fix ===== */
+/* ===== Mobile navigation overlay ===== */
 @media (max-width: 782px) {
 	.epu-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--epu-background); }
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open {
+		padding: 4.75rem 1.35rem 6.5rem !important;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--epu-background);
+		color: var(--epu-text);
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch !important;
+		justify-content: flex-start !important;
+		width: min(100%, 32rem);
+		margin-inline: auto;
+		padding-top: 0 !important;
+		text-align: left !important;
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-page-list {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		gap: 0;
+		list-style: none;
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--epu-text) 16%, transparent);
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:first-child {
+		border-top: 1px solid color-mix(in srgb, var(--epu-text) 16%, transparent);
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: 3.4rem;
+		padding: .9rem .2rem;
+		color: var(--epu-text) !important;
+		font-family: inherit;
+		font-size: 1.08rem;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: .005em;
+		text-align: left;
+		text-decoration: none;
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content::after {
+		content: "";
+		flex: none;
+		width: .55rem;
+		height: .55rem;
+		margin-left: auto;
+		border-top: 2px solid currentColor;
+		border-right: 2px solid currentColor;
+		opacity: .42;
+		transform: rotate(45deg);
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:hover,
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:focus-visible,
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .current-menu-item > .wp-block-navigation-item__content,
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .current_page_item > .wp-block-navigation-item__content {
+		color: var(--epu-primary) !important;
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:focus-visible {
+		outline: 3px solid var(--epu-primary);
+		outline-offset: -3px;
+		border-radius: 10px;
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+		top: 1rem !important;
+		right: 1rem !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.85rem;
+		height: 2.85rem;
+		padding: .55rem;
+		border: 1px solid color-mix(in srgb, var(--epu-text) 18%, transparent);
+		border-radius: 999px;
+		background: var(--epu-background-alt);
+		color: var(--epu-text);
+		box-shadow: 0 4px 14px rgba(0,0,0,.08);
+	}
+	.epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close svg { width: 22px; height: 22px; }
+	html.epu-contrast .epu-header .wp-block-navigation__responsive-container.is-menu-open { background: #000; color: #fff; }
+	html.epu-contrast .epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { border-color: #fff; }
+	html.epu-contrast .epu-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff !important; }
 }
 
 /* ===== Parallax compositions ===== */
