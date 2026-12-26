@@ -37,10 +37,65 @@ function epu_enqueue_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'epu_enqueue_styles' );
 
+/**
+ * Accessibility toolbar script (text size, high contrast, underlined links, reduced motion).
+ */
+function epu_enqueue_accessibility() {
+	$theme = wp_get_theme();
+	wp_enqueue_script(
+		'epu-accessibility',
+		get_theme_file_uri( 'assets/js/accessibility.js' ),
+		array(),
+		$theme->get( 'Version' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'epu_enqueue_accessibility' );
+
 function epu_skip_link() {
 	echo '<a class="epu-skip-link" href="#main-content">' . esc_html__( 'Skip to content', 'erasmus-project-universal' ) . '</a>';
 }
 add_action( 'wp_body_open', 'epu_skip_link' );
+
+/**
+ * Floating accessibility toolbar, same controls as the CRI theme.
+ */
+function epu_accessibility_toolbar() {
+	?>
+	<div class="epu-a11y" data-epu-a11y>
+		<button type="button" class="a11y-toggle" aria-expanded="false" aria-controls="epu-a11y-panel" aria-label="<?php esc_attr_e( 'Accessibility tools', 'erasmus-project-universal' ); ?>" title="<?php esc_attr_e( 'Accessibility tools', 'erasmus-project-universal' ); ?>">
+			<svg class="a11y-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<circle cx="13" cy="4.2" r="2" fill="currentColor"/>
+				<path d="M13 7v5.7h4l2.4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+				<path d="M13 9.5h3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				<circle cx="9.7" cy="16.4" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/>
+			</svg>
+		</button>
+		<div class="a11y-panel" id="epu-a11y-panel" role="region" aria-labelledby="epu-a11y-panel-title" hidden>
+			<div class="a11y-panel__head">
+				<p class="a11y-panel__title" id="epu-a11y-panel-title"><?php esc_html_e( 'Accessibility', 'erasmus-project-universal' ); ?></p>
+				<button type="button" class="a11y-close" data-epu-a11y-close aria-label="<?php esc_attr_e( 'Close accessibility tools', 'erasmus-project-universal' ); ?>" title="<?php esc_attr_e( 'Close', 'erasmus-project-universal' ); ?>"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div class="a11y-panel__group" role="group" aria-labelledby="epu-a11y-size-title">
+				<p class="a11y-panel__label" id="epu-a11y-size-title"><?php esc_html_e( 'Text size', 'erasmus-project-universal' ); ?></p>
+				<div class="a11y-panel__row">
+					<button type="button" class="a11y-btn a11y-btn--icon" data-epu-text="down" aria-label="<?php esc_attr_e( 'Reduce text size', 'erasmus-project-universal' ); ?>" title="<?php esc_attr_e( 'Reduce text size', 'erasmus-project-universal' ); ?>">A&minus;</button>
+					<output class="a11y-value" data-epu-text-value aria-live="polite" aria-label="<?php esc_attr_e( 'Text size', 'erasmus-project-universal' ); ?>">100 %</output>
+					<button type="button" class="a11y-btn a11y-btn--icon" data-epu-text="up" aria-label="<?php esc_attr_e( 'Increase text size', 'erasmus-project-universal' ); ?>" title="<?php esc_attr_e( 'Increase text size', 'erasmus-project-universal' ); ?>">A+</button>
+					<button type="button" class="a11y-btn a11y-btn--reset" data-epu-text="reset" title="<?php esc_attr_e( 'Reset text size to default', 'erasmus-project-universal' ); ?>"><?php esc_html_e( 'Reset', 'erasmus-project-universal' ); ?></button>
+				</div>
+			</div>
+			<div class="a11y-panel__group" role="group" aria-labelledby="epu-a11y-display-title">
+				<p class="a11y-panel__label" id="epu-a11y-display-title"><?php esc_html_e( 'Display', 'erasmus-project-universal' ); ?></p>
+				<button type="button" class="a11y-btn a11y-btn--toggle" data-epu-contrast aria-pressed="false"><?php esc_html_e( 'High contrast', 'erasmus-project-universal' ); ?></button>
+				<button type="button" class="a11y-btn a11y-btn--toggle" data-epu-links aria-pressed="false"><?php esc_html_e( 'Underline links', 'erasmus-project-universal' ); ?></button>
+				<button type="button" class="a11y-btn a11y-btn--toggle" data-epu-motion aria-pressed="false"><?php esc_html_e( 'Reduce motion', 'erasmus-project-universal' ); ?></button>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'wp_body_open', 'epu_accessibility_toolbar', 20 );
 
 function epu_empty_companion_shortcode() {
 	return '';
