@@ -631,3 +631,12 @@ html.epu-reduce-motion *, html.epu-reduce-motion *::before, html.epu-reduce-moti
 	.a11y-toggle__icon { width: 1.8rem; height: 1.8rem; }
 	.a11y-panel { width: calc(100vw - 1.5rem); max-height: calc(100vh - 5.75rem); max-height: calc(100dvh - 5.75rem); padding: .9rem; }
 }
+
+
+/* ===== Project logo in the header ===== */
+.epu-header .wp-block-site-logo { flex-shrink: 0; margin: 0; }
+.epu-header .wp-block-site-logo img { width: 150px !important; height: auto; max-width: 100%; }
+.epu-header .wp-block-site-logo + .wp-block-site-title { display: none; }
+@media (max-width: 680px) {
+	.epu-header .wp-block-site-logo img { width: 112px !important; }
+}
