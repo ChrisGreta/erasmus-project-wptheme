@@ -27,12 +27,20 @@ function epu_setup() {
 add_action( 'after_setup_theme', 'epu_setup' );
 
 function epu_enqueue_styles() {
-	$theme = wp_get_theme();
+	$theme   = wp_get_theme();
+	$version = $theme->get( 'Version' );
+	$file    = get_theme_file_path( 'assets/css/theme.css' );
+	if ( is_readable( $file ) ) {
+		wp_register_style( 'erasmus-project-universal-style', false, array(), $version );
+		wp_enqueue_style( 'erasmus-project-universal-style' );
+		wp_add_inline_style( 'erasmus-project-universal-style', (string) file_get_contents( $file ) );
+		return;
+	}
 	wp_enqueue_style(
 		'erasmus-project-universal-style',
 		get_theme_file_uri( 'assets/css/theme.css' ),
 		array(),
-		$theme->get( 'Version' )
+		$version
 	);
 }
 add_action( 'wp_enqueue_scripts', 'epu_enqueue_styles' );
@@ -41,12 +49,20 @@ add_action( 'wp_enqueue_scripts', 'epu_enqueue_styles' );
  * Accessibility toolbar script (text size, high contrast, underlined links, reduced motion).
  */
 function epu_enqueue_accessibility() {
-	$theme = wp_get_theme();
+	$theme   = wp_get_theme();
+	$version = $theme->get( 'Version' );
+	$file    = get_theme_file_path( 'assets/js/accessibility.js' );
+	if ( is_readable( $file ) ) {
+		wp_register_script( 'epu-accessibility', false, array(), $version, true );
+		wp_enqueue_script( 'epu-accessibility' );
+		wp_add_inline_script( 'epu-accessibility', (string) file_get_contents( $file ) );
+		return;
+	}
 	wp_enqueue_script(
 		'epu-accessibility',
 		get_theme_file_uri( 'assets/js/accessibility.js' ),
 		array(),
-		$theme->get( 'Version' ),
+		$version,
 		true
 	);
 }
