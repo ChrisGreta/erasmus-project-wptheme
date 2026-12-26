@@ -5,43 +5,104 @@
     "appearanceTools": true,
     "layout": {
       "contentSize": "760px",
-      "wideSize": "1200px"
+      "wideSize": "1240px"
     },
     "color": {
       "defaultPalette": false,
       "defaultGradients": false,
       "palette": [
-        { "slug": "primary", "name": "Primary", "color": "#174A7E" },
-        { "slug": "secondary", "name": "Secondary", "color": "#4A5568" },
-        { "slug": "accent", "name": "Accent", "color": "#F2B84B" },
-        { "slug": "background", "name": "Background", "color": "#FFFFFF" },
-        { "slug": "background-alt", "name": "Alternative background", "color": "#F2F6F9" },
-        { "slug": "text", "name": "Text", "color": "#24303D" }
+        {
+          "slug": "primary",
+          "name": "Primary",
+          "color": "#123B63"
+        },
+        {
+          "slug": "secondary",
+          "name": "Secondary",
+          "color": "#4A6172"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent",
+          "color": "#F2C14E"
+        },
+        {
+          "slug": "background",
+          "name": "Background",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "background-alt",
+          "name": "Alternative background",
+          "color": "#F4F8F8"
+        },
+        {
+          "slug": "text",
+          "name": "Text",
+          "color": "#172532"
+        }
       ]
     },
     "typography": {
       "fluid": true,
       "fontFamilies": [
         {
-          "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "fontFamily": "\"Inter\", \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
           "slug": "system",
-          "name": "System"
+          "name": "Inter / System"
         }
       ],
       "fontSizes": [
-        { "slug": "small", "size": "0.875rem", "name": "Small" },
-        { "slug": "medium", "size": "1rem", "name": "Medium" },
-        { "slug": "large", "size": "1.5rem", "name": "Large" },
-        { "slug": "x-large", "size": "clamp(2rem, 5vw, 3.5rem)", "name": "Extra large" }
+        {
+          "slug": "small",
+          "size": "0.875rem",
+          "name": "Small"
+        },
+        {
+          "slug": "medium",
+          "size": "1rem",
+          "name": "Medium"
+        },
+        {
+          "slug": "large",
+          "size": "1.5rem",
+          "name": "Large"
+        },
+        {
+          "slug": "x-large",
+          "size": "clamp(2rem, 5vw, 3.5rem)",
+          "name": "Extra large"
+        }
       ]
     },
     "spacing": {
-      "units": ["px", "rem", "%", "vw"],
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
       "spacingSizes": [
-        { "slug": "20", "size": "0.75rem", "name": "Small" },
-        { "slug": "30", "size": "1.25rem", "name": "Medium" },
-        { "slug": "40", "size": "2rem", "name": "Large" },
-        { "slug": "50", "size": "4rem", "name": "Extra large" }
+        {
+          "slug": "20",
+          "size": "0.75rem",
+          "name": "Small"
+        },
+        {
+          "slug": "30",
+          "size": "1.25rem",
+          "name": "Medium"
+        },
+        {
+          "slug": "40",
+          "size": "2rem",
+          "name": "Large"
+        },
+        {
+          "slug": "50",
+          "size": "4rem",
+          "name": "Extra large"
+        }
       ]
     }
   },
@@ -55,13 +116,33 @@
       "lineHeight": "1.65"
     },
     "elements": {
-      "link": { "color": { "text": "var(--epu-primary)" } },
-      "button": {
-        "border": { "radius": "0.35rem" },
-        "color": { "background": "var(--epu-primary)", "text": "var(--epu-on-primary)" },
-        "spacing": { "padding": { "top": "0.75rem", "bottom": "0.75rem", "left": "1.25rem", "right": "1.25rem" } }
+      "link": {
+        "color": {
+          "text": "var(--epu-primary)"
+        }
       },
-      "heading": { "typography": { "lineHeight": "1.2" } }
+      "button": {
+        "border": {
+          "radius": "0.35rem"
+        },
+        "color": {
+          "background": "var(--epu-primary)",
+          "text": "var(--epu-on-primary)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.75rem",
+            "bottom": "0.75rem",
+            "left": "1.25rem",
+            "right": "1.25rem"
+          }
+        }
+      },
+      "heading": {
+        "typography": {
+          "lineHeight": "1.2"
+        }
+      }
     }
   }
 }
