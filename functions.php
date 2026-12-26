@@ -509,3 +509,21 @@ function epu_unlink_site_title( $block_content, $block ) {
 }
 add_filter( 'render_block', 'epu_unlink_site_title', 20, 2 );
 
+
+
+/**
+ * Animated counter compositions (progressive enhancement, respects reduced motion).
+ */
+function epu_enqueue_counters() {
+	$theme = wp_get_theme();
+	$version = $theme->get( 'Version' );
+	$file = get_theme_file_path( 'assets/js/counters.js' );
+	if ( is_readable( $file ) ) {
+		wp_register_script( 'epu-counters', false, array(), $version, true );
+		wp_enqueue_script( 'epu-counters' );
+		wp_add_inline_script( 'epu-counters', (string) file_get_contents( $file ) );
+		return;
+	}
+	wp_enqueue_script( 'epu-counters', get_theme_file_uri( 'assets/js/counters.js' ), array(), $version, true );
+}
+add_action( 'wp_enqueue_scripts', 'epu_enqueue_counters', 20 );
