@@ -8,7 +8,7 @@
  * Viewport Width: 1400
  */
 ?>
-<!-- wp:shortcode -->[epc_home_hero]<!-- /wp:shortcode -->
+<!-- wp:pattern {"slug":"erasmus-project-universal/project-home-slider"} /-->
 <!-- wp:shortcode -->[epc_home_actions]<!-- /wp:shortcode -->
 <!-- wp:shortcode -->[epc_home_about]<!-- /wp:shortcode -->
 <!-- wp:shortcode -->[epc_home_deliverables]<!-- /wp:shortcode -->
