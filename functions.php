@@ -495,3 +495,17 @@ function epu_remove_home_navigation_items( $items ) {
 	return $items;
 }
 add_filter( 'wp_nav_menu_objects', 'epu_remove_home_navigation_items', 10, 1 );
+
+/**
+ * Keep the site title as plain text so that only the logo links back to the home page.
+ */
+function epu_unlink_site_title( $block_content, $block ) {
+	if ( is_admin() || empty( $block['blockName'] ) || 'core/site-title' !== $block['blockName'] || '' === trim( (string) $block_content ) ) {
+		return $block_content;
+	}
+	$pattern = '#(<p\b[^>]*class="[^"]*\bwp-block-site-title\b[^"]*"[^>]*>\s*)<a\b[^>]*>(.*?)</a>(\s*</p>)#is';
+	$filtered = preg_replace( $pattern, '$1$2$3', $block_content );
+	return is_string( $filtered ) ? $filtered : $block_content;
+}
+add_filter( 'render_block', 'epu_unlink_site_title', 20, 2 );
+
